@@ -1,0 +1,116 @@
+using UnityEngine;
+using Photon.Pun;
+
+public class PowerUpContainer : MonoBehaviourPunCallbacks
+{
+    #region    Variables   
+            bool _proofThatUrielAgustinNeer; // Do not delete (escencial) //
+        [Header(" Animator Settings")]
+            [SerializeField] protected PowerUp _powerUpPrefab;
+            protected PowerUp I_PUp_Prefab;
+        [Space(10)]
+        [Header(" Containr Settings")]
+            [SerializeField] private float[] _spawnPointLocation;
+            private float[] I_FltA1_SpawnPointLocation;
+            public float[] SpawnPointLocation => I_FltA1_SpawnPointLocation;
+            [SerializeField] private float _maxSpawnHeight;
+            private float I_Flt_MaxSpawnHeight;
+            public float MaxSpawnHeight => I_Flt_MaxSpawnHeight;
+        [Space(10)]
+        [Header(" Timer Settings")]
+            [SerializeField] int _maxPowerUps;
+            private int Int_MaxPowerUps;
+            [SerializeField] float _waitTime;
+            private float Flt_WaitTime;
+            private float Flt_Timer;
+    #endregion Variables
+    #region    Methods
+        #region    Unity Methods
+            protected virtual void Awake()
+            {
+                OnStartUp();
+            }
+        #endregion Unity Methods
+        #region    Override Methods
+            #pragma warning disable CS1998
+            public async virtual void OnStartUp()
+            #pragma warning restore CS1998
+            {
+                // Variables //
+                    Flt_WaitTime = _waitTime;
+                    Int_MaxPowerUps = _maxPowerUps;
+                    I_FltA1_SpawnPointLocation = _spawnPointLocation;
+                    I_Flt_MaxSpawnHeight = _maxSpawnHeight;
+                    I_PUp_Prefab = _powerUpPrefab;
+            }
+            #pragma warning disable CS1998
+            public async virtual void OnFixedUpdate(float Flt_FixedDT)
+            #pragma warning restore CS1998
+            {
+                // Update Children //
+                    int Int_ChildCount = 0;
+                    foreach (Transform Tfrm_PowerUp in this.gameObject.transform)
+                    {
+                        Tfrm_PowerUp.GetComponent<PowerUp>().OnUpdate(Flt_FixedDT);
+                        Int_ChildCount++;
+                    }
+                if (PhotonNetwork.IsMasterClient)
+                {
+                    // Timer //
+                        if (Int_ChildCount <= Int_MaxPowerUps)
+                            Flt_Timer += Flt_FixedDT;
+                        else
+                            Flt_Timer = 0;
+                    // Spawn //
+                        if (Flt_Timer >= Flt_WaitTime)
+                        {
+                            // Variables //
+                                int Int_SpawnPointIndex = Random.Range(0,2);
+                                int Int_Direction = (Int_SpawnPointIndex == 0) ?
+                                                        1:
+                                                        0; 
+                                float Flt_Speed = Random.Range(MapManager.Instance.PowerUpSpeedLimits[0], MapManager.Instance.PowerUpSpeedLimits[1]);
+                                float Flt_Lifespan = Random.Range(MapManager.Instance.PowerUpLifeLimits[0], MapManager.Instance.PowerUpLifeLimits[1]);
+                                int Int_Type = Random.Range(0,2);
+                                float Flt_YPos = Random.Range(0, I_Flt_MaxSpawnHeight);
+                            // Original //
+                                GameObject GObj_New = PhotonNetwork.Instantiate
+                                                      (
+                                                          "PowerUp", 
+                                                          Vector2.zero, 
+                                                          Quaternion.identity
+                                                      );
+                                object[] Obj_Data = new object[] 
+                                {
+                                    Int_SpawnPointIndex, 
+                                    Flt_YPos,
+                                    Int_Direction, 
+                                    Flt_Speed,
+                                    Int_Type,
+
+                                    GObj_New.GetPhotonView().ViewID
+                                };
+                                GObj_New.transform.SetParent(this.transform);
+                                GObj_New.GetComponent<PowerUp>().Spawn(Obj_Data);
+                                GetComponent<PhotonView>().RPC(nameof(RPC_ForceMirrorSpawnToClients), RpcTarget.Others, (object)Obj_Data); 
+                            // Counter //     
+                                Flt_Timer -= Flt_WaitTime;
+                        }
+                }
+            }
+        #endregion Override Methods
+        #region    Custom Methods
+            #region    PUN    
+                [PunRPC]
+                private void RPC_ForceMirrorSpawnToClients(object[] Obj_Mirror)
+                {
+                    if (!PhotonNetwork.IsMasterClient)
+                    {          
+                        PhotonView.Find((int)Obj_Mirror[5]).GetComponent<PowerUp>().transform.SetParent(this.transform);
+                        PhotonView.Find((int)Obj_Mirror[5]).GetComponent<PowerUp>().Spawn(Obj_Mirror);
+                    }
+                }     
+            #endregion PUN  
+        #endregion Custom Methods       
+    #endregion Methods
+}
