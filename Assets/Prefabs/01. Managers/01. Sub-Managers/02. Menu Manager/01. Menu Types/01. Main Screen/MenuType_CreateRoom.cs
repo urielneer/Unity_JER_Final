@@ -7,8 +7,9 @@ public class MenuTypeCreateRoom : BaseMenuType
 {
     #region    Variables
         [Header("Create Room GUI Settings")]
-            [SerializeField] BaseMenuInputField _roomName;
-            BaseMenuInputField Ctm_BMIF_RoomName;
+            [SerializeField] MenuInputFieldTextOnly _roomName;
+            MenuInputFieldTextOnly Ctm_BMIF_RoomName;
+             public MenuInputFieldTextOnly RoomNameField => Ctm_BMIF_RoomName;
             [SerializeField] BaseMenuInputField _roomSize;
             BaseMenuInputField Ctm_BMIF_RoomSize;
             [SerializeField] BaseMenuInputField _mapWidth;

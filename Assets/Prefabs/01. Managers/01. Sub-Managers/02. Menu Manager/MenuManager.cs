@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
+using Photon.Pun;
 
 public class MenuManager : BaseManager<CharacterManager>
 {
@@ -34,6 +35,10 @@ public class MenuManager : BaseManager<CharacterManager>
                 // Specific Scene Behaviour //
                     switch (SceneManager.GetActiveScene().buildIndex) 
                     {
+                        case 0:
+/* ! */                     ((MenuTypeTitle) GetMenuReference("TitleMenu")).Name.Overwrite("???");
+                            ((MenuTypeCreateRoom) GetMenuReference("CreateRoomMenu")).RoomNameField.Overwrite(PhotonNetwork.LocalPlayer.NickName+"\'s Room");
+                        break;
                         case 2: // Level //
                             // Transfer Map Bounds //
                         break;

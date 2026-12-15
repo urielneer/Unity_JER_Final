@@ -8,8 +8,9 @@ public class MenuTypeTitle : BaseMenuType
 {
     #region    Variables
         [Header("Create Room GUI Settings")]
-            [SerializeField] BaseMenuInputField _name;
-            BaseMenuInputField Ctm_BMIF_Name;
+            [SerializeField] MenuInputFieldTextOnly _name;
+             MenuInputFieldTextOnly Ctm_BMIF_Name;
+             public MenuInputFieldTextOnly Name => Ctm_BMIF_Name;
         #region    Manager-To-Manager Data
             private string O_Str_Name;
             public string RoomName => O_Str_Name;
@@ -29,18 +30,25 @@ public class MenuTypeTitle : BaseMenuType
                     base.Awake();
                 // Variables //
                     Ctm_BMIF_Name = _name;
-                    Ctm_BMIF_Name.Overwrite("Player " + PhotonNetwork.LocalPlayer.UserId.Substring(0, 5));
             }
         #endregion Unity Methods
         #region    Custom Methods
+            public void GetName(string Str_Input)
+            {
+                Ctm_BMIF_Name.Overwrite(Str_Input);
+            }
             public void Update()
             {
-                string Str_Temp = Ctm_BMIF_Name.GetComponent<TMP_InputField>().textComponent.text;
-                Str_Temp = Regex.Replace(Str_Temp, @"[^\d-]", "").Trim();
-                O_Str_Name = Str_Temp;
+                if (Ctm_BMIF_Name.GetComponent<TMP_InputField>().textComponent.text != O_Str_Name)
+                {
+                    string Str_Temp = Ctm_BMIF_Name.GetComponent<TMP_InputField>().textComponent.text;
+                    Str_Temp = Regex.Replace(Str_Temp, @"[^\p{L}\s]", "");
+               
+                    O_Str_Name = Str_Temp;
                 
-                if (CharacterManager.Instance != null)
-                    CharacterManager.Instance.NameUpdate(O_Str_Name);
+                    if (CharacterManager.Instance != null)
+                        CharacterManager.Instance.NameUpdate(O_Str_Name);
+                }
             }
         #endregion Custom Methods
             #endregion Methods

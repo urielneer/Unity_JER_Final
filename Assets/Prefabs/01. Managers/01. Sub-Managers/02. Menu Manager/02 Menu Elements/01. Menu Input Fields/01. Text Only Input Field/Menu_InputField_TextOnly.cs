@@ -58,7 +58,7 @@ public class MenuInputFieldTextOnly : BaseMenuInputField
             #region    Callee Methods
                 private void OnSanitizeInput(string Str_Input)
                 {
-                    string Str_Sanitized = Regex.Replace(Str_Input, @"[^a-zA-Z\s]", "");
+                    string Str_Sanitized = Regex.Replace(Str_Input, @"[^\p{L}\s]", "");
                     if (Str_Sanitized != Str_Input)
                     {
                         O_IFld_Input.text = Str_Sanitized;

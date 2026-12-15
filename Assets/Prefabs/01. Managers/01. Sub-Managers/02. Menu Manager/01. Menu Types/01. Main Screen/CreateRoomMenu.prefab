@@ -1451,7 +1451,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5347616837053834712, guid: f4478fd18be78b14a84f5687b9db42c1, type: 3}
       propertyPath: m_CharacterLimit
-      value: 16
+      value: 23
       objectReference: {fileID: 0}
     - target: {fileID: 6707208579514061299, guid: f4478fd18be78b14a84f5687b9db42c1, type: 3}
       propertyPath: m_Pivot.x

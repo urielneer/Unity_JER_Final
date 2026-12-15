@@ -137,6 +137,7 @@ public class CharacterManager : BaseManager<CharacterManager>
             {
                 I_Str_Name = Str_Name;
                 PhotonNetwork.LocalPlayer.NickName = Str_Name;
+                ((MenuTypeCreateRoom) MasterManager.Instance.MenuManager.GetMenuReference("CreateRoomMenu")).RoomNameField.Overwrite(PhotonNetwork.LocalPlayer.NickName+"\'s Room");
             }
             public void ColorUpdate(int Int_Index)
             {
