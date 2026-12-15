@@ -41,7 +41,8 @@ public class MenuListElementPlayer : BaseMenuListElement
                     base.SetUp(GObj_Master, Obj_Element);
                 // Appearance //
                     MasterContainer.AddNewElement(I_BML_Element);
-                    Button.image.color = Color.white;
+                if (CharacterManager.Instance != null)
+                    Button.image.color = (CharacterManager.Instance.Colors[CharacterManager.Instance.ColorIndex[0]]);
                 return this;
             }
             public override void SetMasterContainer(GameObject GObj_Master) 
@@ -61,6 +62,8 @@ public class MenuListElementPlayer : BaseMenuListElement
                 // Redraw //
                     I_BML_Element.RedrawElement();
                     I_BML_Element.SetColor(I_Clr_A1_Font[0], I_Clr_A1_Font[1]);
+                if (CharacterManager.Instance != null)
+                    Button.image.color = (CharacterManager.Instance.Colors[CharacterManager.Instance.ColorIndex[0]]);
             }
             public override void Overwrite(string Str_Input)
             {
@@ -88,13 +91,19 @@ public class MenuListElementPlayer : BaseMenuListElement
                 else
                     Button.image.color = Color.red;
             }
-            public void ChangeVigilant()
+            public void ChangeColor()
             {
-                if (PhotonNetwork.IsMasterClient)
-                {
-                    // Force Update Other Client's Room Prefab //
-                        (GameObject.Find("WaitingRoom")).GetComponent<MenuTypeWaitingRoom>().ChangeVigilant(transform.GetChild(0).GetComponent<TMP_Text>().text);
-                }
+
+                if (CharacterManager.Instance.ColorIndex[0] + 1 == CharacterManager.Instance.Colors.Length)
+                    CharacterManager.Instance.ColorIndex[0] = -1;
+
+                if (CharacterManager.Instance.ColorIndex[0] +1 == CharacterManager.Instance.ColorIndex[1])
+                    CharacterManager.Instance.ColorUpdate(CharacterManager.Instance.ColorIndex[0]+2);
+                else
+                    CharacterManager.Instance.ColorUpdate(CharacterManager.Instance.ColorIndex[0]+1);
+                
+                if (CharacterManager.Instance != null)
+                    Button.image.color = (CharacterManager.Instance.Colors[CharacterManager.Instance.ColorIndex[0]]);
             }
         #endregion Custom Methods
     #endregion Methods
