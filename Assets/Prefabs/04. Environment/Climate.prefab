@@ -111,3 +111,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 45f7b33454e60f14891507ae37499f22, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
+  _animator: {fileID: 1095810733553716210}

@@ -1,6 +1,4 @@
 using UnityEngine;
-
-using UnityEngine;
 using System.Collections.Generic;
 using static CustomExtension.ArrayExtensions;
 using Photon.Pun;

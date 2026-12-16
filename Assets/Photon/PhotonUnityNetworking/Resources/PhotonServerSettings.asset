@@ -87,6 +87,7 @@ MonoBehaviour:
   - RPC_SynchronizeSwitch
   - RPC_SynchronizeTimer
   - RPC_CharacterColor
+  - RPC_InformClimateCompletion
   DisableAutoOpenWizard: 1
   ShowSettings: 1
   DevRegionSetOnce: 0
