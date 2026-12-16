@@ -113,6 +113,11 @@ public class BulletManager : BaseManager<BulletManager>
                     // MapManager - Container //
                         Ctm_Bllt_Own.gameObject.transform.SetParent(I_Trfm_BulletContainer, true);
                         Ctm_Bllt_Own.transform.localScale = new Vector3(1,1,1);
+                    // Animator //    
+                        Animator I_Anim_PowerUp = Ctm_Bllt_Own.GetComponent<Animator>();
+                        I_Anim_PowerUp.speed = 0f;
+                        I_Anim_PowerUp.Update(0f);
+                        I_Anim_PowerUp.speed = LiveOpsManager.Instance.IO_LOCD_Config.AnimationSpeed[11];
                 #endregion Spawn
             }
         #endregion Custom Methods

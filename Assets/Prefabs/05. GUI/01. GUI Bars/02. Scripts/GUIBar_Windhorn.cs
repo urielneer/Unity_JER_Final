@@ -3,6 +3,7 @@ using UnityEngine;
 public class GUIBar_Windhorn : GUIBar
 {
     #region    Variables
+        private int R_Int_MovementSpeedIndex = 0;
         private bool Bool_IsEnemyHiding;
         public bool IsEnemyHiding => Bool_IsEnemyHiding;
         private bool Bool_WasWindhornUsed;
@@ -88,6 +89,7 @@ public class GUIBar_Windhorn : GUIBar
                                         true : false;
                     Bool_WasWindhornUsed    = (Int_Input == 1) ?
                                         true : false;
+                    R_Int_MovementSpeedIndex = 16 + 1 + Int_Input;
                 }
                 public override void UpdateAnimator()
                 {
@@ -95,6 +97,7 @@ public class GUIBar_Windhorn : GUIBar
                     I_Anim_Bar.SetBool("IsEnemyHiding", Bool_IsEnemyHiding);
                     I_Anim_Bar.SetBool("WasWindhornUsed", Bool_WasWindhornUsed);
                     base.UpdateAnimator();  
+                    I_Anim_Bar.speed = LiveOpsManager.Instance.IO_LOCD_Config.AnimationSpeed[R_Int_MovementSpeedIndex];
                 }
             #endregion Animation
         #endregion Custom Methods

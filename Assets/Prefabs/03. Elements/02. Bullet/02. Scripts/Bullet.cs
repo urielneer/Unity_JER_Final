@@ -98,7 +98,7 @@ public class Bullet : MonoBehaviour
         #region    Spawn    
             public void SetCaster(PlayerCharacter PChar_Input) {R_PChar_Caster = PChar_Input;}
     #endregion Spawn
-    #region    Animation
+        #region    Animation
             public void ImpactStart()
             {
                 // Has Hit Player ? //

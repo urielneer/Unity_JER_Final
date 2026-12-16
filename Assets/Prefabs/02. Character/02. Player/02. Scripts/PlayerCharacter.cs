@@ -33,8 +33,7 @@ public class PlayerCharacter : BasePlayer, IPunObservable
             [Space(10)]
             [Header(" Movement Settings")]
                 // Input //
-                    [SerializeField] private float _movementSpeed;
-                    private float I_Flt_MovementSpeed;
+                    private int R_Int_MovementSpeedIndex = 0;
                 // Runtime //
                     private int O_Int_LocationIndex = 2;
                     public int LocationIndex => O_Int_LocationIndex;
@@ -134,8 +133,7 @@ public class PlayerCharacter : BasePlayer, IPunObservable
                     I_SpriteA1_PositionIndicators = _positionIndicators;
                     I_Image_Position = _position;
                     I_Image_Position.sprite = I_SpriteA1_PositionIndicators[O_Int_LocationIndex];
-
-                    I_Flt_MovementSpeed =_movementSpeed; 
+ 
                     I_Flt_MovementCoyoteTime = _movementCoyoteTime;
                     I_Anim_Character = _animator;
                     I_Aim_Own = _aim;
@@ -683,6 +681,7 @@ R_Bool_IsReloading    +" || // Stop If Reloading //\n"
                                              true : false;
                     R_Bool_IsFullReloading = (Int_Input == 7) ?
                                              true : false;
+                R_Int_MovementSpeedIndex = Int_Input;
             }
             public void UpdateAnimator()
             {
@@ -703,7 +702,7 @@ R_Bool_IsReloading    +" || // Stop If Reloading //\n"
                 // Proceed //
                     I_Anim_Character.speed = 0f;
                     I_Anim_Character.Update(0f);
-                    I_Anim_Character.speed = 1f;
+                    I_Anim_Character.speed = LiveOpsManager.Instance.IO_LOCD_Config.AnimationSpeed[R_Int_MovementSpeedIndex];
             }
             public void ForciblyResetLocation()
             {

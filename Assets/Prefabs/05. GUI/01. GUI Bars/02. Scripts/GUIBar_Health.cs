@@ -3,6 +3,7 @@ using UnityEngine;
 public class GUIBar_Health : GUIBar
 {
     #region    Variables
+        private int R_Int_MovementSpeedIndex = 0;
         private bool Bool_IsDead;
         public bool IsDead => Bool_IsDead;
         private bool Bool_IsDamaged;
@@ -89,6 +90,7 @@ public class GUIBar_Health : GUIBar
                                         true : false;
                     Bool_IsHealing = (Int_Input == 2) ?
                                         true : false;
+                    R_Int_MovementSpeedIndex = 12 + 1 + Int_Input;
                 }
                 public override void UpdateAnimator()
                 {
@@ -97,6 +99,7 @@ public class GUIBar_Health : GUIBar
                     I_Anim_Bar.SetBool("IsDead"   , Bool_IsDead);
                     I_Anim_Bar.SetBool("IsHealing", Bool_IsHealing);
                     base.UpdateAnimator();  
+                    I_Anim_Bar.speed = LiveOpsManager.Instance.IO_LOCD_Config.AnimationSpeed[R_Int_MovementSpeedIndex];
                 }
             #endregion Animation
         #endregion Custom Methods

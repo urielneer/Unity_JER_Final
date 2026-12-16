@@ -21,8 +21,7 @@ public class EnemyCharacter : BasePlayer, IPunObservable
             [Space(10)]
             [Header(" Movement Settings")]
                 // Input //
-                    [SerializeField] private float _movementSpeed;
-                    private float I_Flt_MovementSpeed;
+                    private int R_Int_MovementSpeedIndex = 0;
                 // Runtime //
                     private Vector2 R_Vec2_OldLocation = new Vector2(+0.00f, +1.00f);
                     private int O_Int_LocationIndex = 2;
@@ -98,7 +97,6 @@ public class EnemyCharacter : BasePlayer, IPunObservable
             #pragma warning restore CS1998
             {
                 // Variables //
-                    I_Flt_MovementSpeed =_movementSpeed; 
                     I_Flt_MovementCoyoteTime = _movementCoyoteTime;
                     I_Anim_Character = _animator;
         
@@ -575,6 +573,7 @@ public class EnemyCharacter : BasePlayer, IPunObservable
                                              true : false;
                     R_Bool_IsFullReloading = (Int_Input == 7) ?
                                              true : false;
+                R_Int_MovementSpeedIndex = Int_Input;
             }
             public void UpdateAnimator()
             {
@@ -595,7 +594,7 @@ public class EnemyCharacter : BasePlayer, IPunObservable
                 // Proceed //
                     I_Anim_Character.speed = 0f;
                     I_Anim_Character.Update(0f);
-                    I_Anim_Character.speed = 1f;
+                    I_Anim_Character.speed = LiveOpsManager.Instance.IO_LOCD_Config.AnimationSpeed[R_Int_MovementSpeedIndex];
             }
             public void ForciblyResetLocation()
             {

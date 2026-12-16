@@ -22,6 +22,12 @@ using UnityEngine.SceneManagement;
         [SerializeField] private float[] _powerUpSpeedLimits = new float[] { 3f, 7f };
         [SerializeField] private float[] _powerUpLifeLimits = new float[] { 8f, 15f };
         [SerializeField] private float[] _animationSpeed = new float[] { 1f, 1.25f };
+            // 00: Hide | 01: Damaged | 02: Stunned | 03: Shooting | 04: Reloading | 05: Windhorning | 06: Healing | 07: FullReloading // X
+            // 08: Climate | 09: Haystack //
+            // 10: PowerUp //
+            // 11: Bullet  //
+            // 12: Health Idle | 13: Health Damage | 14: Health Death | 15: Health Heal //
+            // 16: Windhorn Idle | 17: Windhorn Increase | 18: Windhorn Empty //
         [SerializeField] private float _relocationWait = 2f;
         [SerializeField] private float _shootoutWait = 0.75f;
         public float MaxHealth => _maxHealth;
@@ -38,7 +44,7 @@ using UnityEngine.SceneManagement;
         public float ShootoutWait => _shootoutWait;
     }
 
-public class LiveOpsManager : BaseManager<CharacterManager>
+public class LiveOpsManager : BaseManager<LiveOpsManager>
 {
     #region    Variables
         [Header("GitHub Gist Settings")]
@@ -72,7 +78,7 @@ public class LiveOpsManager : BaseManager<CharacterManager>
                         break;
                         case 1: // Level //
                             LiveOpsConfigData liveOps = await LoadAndSyncConfigAsync();
-
+                        
                             CharacterManager.Instance.LiveOpsRequest(IO_LOCD_Config.MaxHealth, IO_LOCD_Config.HealthRegen, IO_LOCD_Config.Damage, IO_LOCD_Config.MaxWindhorn, IO_LOCD_Config.WindhornRegen, IO_LOCD_Config.WindhornSpoil, IO_LOCD_Config.WindhornDelay, IO_LOCD_Config.AnimationSpeed);
 
                             MapManager.Instance.LiveOpsRequest(IO_LOCD_Config.PowerUpSpeedLimits, IO_LOCD_Config.PowerUpLifeLimits);

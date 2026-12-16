@@ -35,8 +35,8 @@ public class MapManager : BaseManager<MapManager>
             public int ClimateRegion => IO_Int_ClimateRegion;
             [SerializeField] Climate _climate;
             private Climate I_Clim_Climate;
-            [SerializeField] Animator _climateAnimator;
-            Animator Anim_ClimateAnimator;
+            [SerializeField] Animator[] _haystackAnimator;
+            Animator[] I_Anim_A1_HaystackAnimator;
     [Space(10)]
         [Header(" Misc")]
             #region    Container
@@ -88,7 +88,7 @@ public class MapManager : BaseManager<MapManager>
             { 
                 // Variables //
                     I_Clim_Climate = _climate;
-                    Anim_ClimateAnimator = _climateAnimator;
+                    I_Anim_A1_HaystackAnimator = _haystackAnimator;
                     I_Trfm_PowerUpContainer = _powerUpContainer;
                 // Resume Base //
                     base.OnStartUp();
@@ -115,7 +115,6 @@ public class MapManager : BaseManager<MapManager>
                                         // Remove Self From Countdown //
                                             ReduceCountdown();                                            
                                     // MenuManager - Switch Screen //
-                                        MasterManager.Instance.MenuManager.OpenMenu("HUD"); 
                                         // Async Await - Wait For "All Loads" //
                                             // Wait //
                                                 bool Bool_Success = await R_Bool_AllPlayersFinished.Task;
@@ -140,8 +139,7 @@ public class MapManager : BaseManager<MapManager>
                                                 bool Bool_Success2 = await R_Bool_MasterStartupCompleted.Task;
                                             // Inform Completion //
                                                 ReduceClientLoadCounter();
-                                        // Proceed //
-                                            MasterManager.Instance.MenuManager.OpenMenu("HUD"); 
+                                        // Proceed // 
                                                 MasterManager.Instance.StartUpProceed();
 
                                     Debug.Log("[Map Manager] Status: Client Loaded Map");
@@ -189,7 +187,9 @@ public class MapManager : BaseManager<MapManager>
                                                 I_Clim_Climate.UpdateClimate(4);
                                             break;
                                     }
-
+                            // Haystack //
+                                I_Anim_A1_HaystackAnimator[0].speed = LiveOpsManager.Instance.IO_LOCD_Config.AnimationSpeed[9];
+                                I_Anim_A1_HaystackAnimator[1].speed = LiveOpsManager.Instance.IO_LOCD_Config.AnimationSpeed[9];
                         break;
                     }
             }

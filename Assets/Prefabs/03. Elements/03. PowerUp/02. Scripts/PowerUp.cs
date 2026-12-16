@@ -9,7 +9,7 @@ public class PowerUp : MonoBehaviourPunCallbacks
             [Header(" Character Settings")]
                 // Input //
                     [SerializeField] private Animator _animator;
-                    private Animator I_Anim_Character;
+                    private Animator I_Anim_PowerUp;
                 // Input/Output //
                     [SerializeField] private int _powerUpID;
                     private int IO_Int_PowerUpID = 0;
@@ -33,7 +33,7 @@ public class PowerUp : MonoBehaviourPunCallbacks
             #pragma warning restore CS1998
             {
                 // Variables //
-                    I_Anim_Character = _animator;
+                    I_Anim_PowerUp = _animator;
                     IO_Int_PowerUpID = _powerUpID;
                     IO_Int_Direction = _direction;
                     SetAppearance(IO_Int_PowerUpID, IO_Int_Direction);
@@ -123,12 +123,12 @@ public class PowerUp : MonoBehaviourPunCallbacks
                 public void UpdateAnimator()
                 {
                     // Values //
-                        I_Anim_Character.SetInteger("PowerUp"  , IO_Int_PowerUpID);
-                        I_Anim_Character.SetInteger("Direction", IO_Int_Direction);
+                        I_Anim_PowerUp.SetInteger("PowerUp"  , IO_Int_PowerUpID);
+                        I_Anim_PowerUp.SetInteger("Direction", IO_Int_Direction);
                     // Proceed //
-                        I_Anim_Character.speed = 0f;
-                        I_Anim_Character.Update(0f);
-                        I_Anim_Character.speed = 1f;
+                        I_Anim_PowerUp.speed = 0f;
+                        I_Anim_PowerUp.Update(0f);
+                        I_Anim_PowerUp.speed = LiveOpsManager.Instance.IO_LOCD_Config.AnimationSpeed[10];
                 }
             #endregion Reusables
         #endregion Animation Methods
