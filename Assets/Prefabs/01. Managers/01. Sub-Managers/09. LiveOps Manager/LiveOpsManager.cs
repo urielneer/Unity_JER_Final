@@ -1,93 +1,60 @@
-using UnityEngine;
-using UnityEngine.InputSystem;
-using UnityEngine.SceneManagement;
-using System.Linq;
-using Photon.Pun;
-using Photon.Realtime;
-using static CustomExtension.ArrayExtensions;
 using System;
+using System.Threading.Tasks;
+using UnityEngine;
+using UnityEngine.Networking;
+using Photon.Pun;
+using ExitGames.Client.Photon;
+using Hashtable = ExitGames.Client.Photon.Hashtable;
+using UnityEngine.SceneManagement;
+
+
+// LiveOps: https://gist.githubusercontent.com/urielneer/850dfdf71cea4e2584770cf90e68214c/raw/liveops_cowboy_Config.json //
+    [Serializable]
+    public class LiveOpsConfigData
+    {
+        [SerializeField] private float _maxHealth = 100f;
+        [SerializeField] private float _healthRegen = 5f;
+        [SerializeField] private float _damage = 20f;
+        [SerializeField] private float _maxWindhorn = 50f;
+        [SerializeField] private float _windhornRegen = 2.5f;
+        [SerializeField] private float _windhornSpoil = 10f;
+        [SerializeField] private float _WindhornDelay = 1.5f;
+        [SerializeField] private float[] _powerUpSpeedLimits = new float[] { 3f, 7f };
+        [SerializeField] private float[] _powerUpLifeLimits = new float[] { 8f, 15f };
+        [SerializeField] private float[] _animationSpeed = new float[] { 1f, 1.25f };
+        [SerializeField] private float _relocationWait = 2f;
+        [SerializeField] private float _shootoutWait = 0.75f;
+        public float MaxHealth => _maxHealth;
+        public float HealthRegen => _healthRegen;
+        public float Damage => _damage;
+        public float MaxWindhorn => _maxWindhorn;
+        public float WindhornRegen => _windhornRegen;
+        public float WindhornSpoil => _windhornSpoil;
+        public float WindhornDelay => _WindhornDelay;
+        public float[] PowerUpSpeedLimits => _powerUpSpeedLimits;
+        public float[] PowerUpLifeLimits => _powerUpLifeLimits;
+        public float[] AnimationSpeed => _animationSpeed;
+        public float RelocationWait => _relocationWait;
+        public float ShootoutWait => _shootoutWait;
+    }
 
 public class LiveOpsManager : BaseManager<CharacterManager>
 {
     #region    Variables
-        [Header(" Health Settings")]
-            // Max Amount of Health bar //
-                [SerializeField] private float _maxHealth;
-                private float IO_Flt_MaxHealth;
-                public float MaxHealth => IO_Flt_MaxHealth;
-            // Rate in which the Health bar increases //
-                [SerializeField] private float _healthRegen;
-                private float IO_Flt_HealthRegen;
-                public float HealthRegen => IO_Flt_HealthRegen;
-        [Space(10)]
-        [Header(" Damage Settings")]
-            // Damage Amount //
-                [SerializeField] private float _damage;
-                private float IO_Flt_Damage;
-                public float Damage => IO_Flt_Damage;
-        [Space(10)]
-        [Header(" WindHorn Settings")]
-            // Max Amount of Windhorn bar //
-                [SerializeField] private float _maxWindhorn;
-                private float IO_Flt_MaxWindhorn;
-                public float MaxWindhorn => IO_Flt_MaxWindhorn;
-            // Rate in which the Windhorn bar increases //
-                [SerializeField] private float _windhornRegen;
-                private float IO_Flt_WindhornRegen;
-                public float WindhornRegen => IO_Flt_WindhornRegen;
-            // Rate in which the Windhorn bar decreases //
-                [SerializeField] private float _windhornSpoil;
-                private float IO_Flt_WindhornSpoil;
-                public float WindhornSpoil => IO_Flt_WindhornSpoil;
-            // How long the game waits until Windhorn bar startes to decrease //
-                [SerializeField] private float _WindhornDelay;
-                private float IO_Flt_WindhornDelay;
-                public float WindhornDelay => IO_Flt_WindhornDelay;
-        [Space(10)]
-        [Header(" PowerUp Settings")]
-            // Range of posible values of PowerUp speed //
-                [SerializeField] private float[] _powerUpSpeedLimits;
-                private float[] IO_FltA1_PowerUpSpeedLimits;
-                public float[] PowerUpSpeedLimits => IO_FltA1_PowerUpSpeedLimits;
-            // Range of posible values of PowerUp lifespan //
-                [SerializeField] private float[] _powerUpLifeLimits;
-                private float[] IO_FltA1_PowerUpLifeLimits;
-                public float[] PowerUpLifeLimits => IO_FltA1_PowerUpLifeLimits;
-        [Space(10)]
-        [Header(" Animation Settings")]
-            // Speed of Every Character Animation //
-                [SerializeField] private float[] _animationSpeed;
-                private float[] IO_FltA1_AnimationSpeed;
-                public float[] AnimationSpeed => IO_FltA1_AnimationSpeed;
-        [Space(10)]
-        [Header(" Game Settings")]
-            // Wait time until shootout starts //
-                [SerializeField] private float _relocationWait;
-                private float IO_Flt_RelocationWait;
-                public float RelocationWait => IO_Flt_RelocationWait;
-            // Wait time until relocation starts //
-                [SerializeField] private float _shootoutWait;
-                private float IO_Flt_ShootoutWait;
-                public float ShootoutWait => IO_Flt_ShootoutWait;
+        [Header("GitHub Gist Settings")]
+            [SerializeField] private string _gistRawUrl = "https://gist.githubusercontent.com/urielneer/850dfdf71cea4e2584770cf90e68214c/raw/liveops_cowboy_Config.json";
+            private const string Str_C_RoomConfigKey = "LiveOpsJson";
+            public LiveOpsConfigData IO_LOCD_Config { get; private set; } = new LiveOpsConfigData();
+            public bool R_Bool_IsConfigReady { get; private set; } = false;
+
+            private TaskCompletionSource<LiveOpsConfigData> _configTcs;
     #endregion Variables
     #region    Methods
-    #region    Unity Methods
+        #region    Unity Methods
             protected override void Awake()
             {
                 // Singleton Operations //
                     base.Awake();
-                    IO_Flt_MaxHealth = _maxHealth;
-                    IO_Flt_HealthRegen = _healthRegen;
-                    IO_Flt_Damage = _damage;
-                    IO_Flt_MaxWindhorn = _maxWindhorn;
-                    IO_Flt_WindhornRegen = _windhornRegen;
-                    IO_Flt_WindhornSpoil = _windhornSpoil;
-                    IO_Flt_WindhornDelay = _WindhornDelay;
-                    IO_FltA1_PowerUpSpeedLimits = _powerUpSpeedLimits;
-                    IO_FltA1_PowerUpLifeLimits = _powerUpLifeLimits;
-                    IO_FltA1_AnimationSpeed = _animationSpeed;
-                    IO_Flt_RelocationWait = _relocationWait;
-                    IO_Flt_ShootoutWait = _shootoutWait;
                     OnStartUp();
             }
         #endregion Unity Methods
@@ -97,18 +64,6 @@ public class LiveOpsManager : BaseManager<CharacterManager>
             #pragma warning restore CS1998
             {
                 // Resume Base //
-                    IO_Flt_MaxHealth = _maxHealth;
-                    IO_Flt_HealthRegen = _healthRegen;
-                    IO_Flt_Damage = _damage;
-                    IO_Flt_MaxWindhorn = _maxWindhorn;
-                    IO_Flt_WindhornRegen = _windhornRegen;
-                    IO_Flt_WindhornSpoil = _windhornSpoil;
-                    IO_Flt_WindhornDelay = _WindhornDelay;
-                    IO_FltA1_PowerUpSpeedLimits = _powerUpSpeedLimits;
-                    IO_FltA1_PowerUpLifeLimits = _powerUpLifeLimits;
-                    IO_FltA1_AnimationSpeed = _animationSpeed;
-                    IO_Flt_RelocationWait = _relocationWait;
-                    IO_Flt_ShootoutWait = _shootoutWait;
                     base.OnStartUp();
                 // Variables //
                     switch (SceneManager.GetActiveScene().buildIndex) 
@@ -116,11 +71,13 @@ public class LiveOpsManager : BaseManager<CharacterManager>
                         case 0:
                         break;
                         case 1: // Level //
-                            CharacterManager.Instance.LiveOpsRequest(IO_Flt_MaxHealth, IO_Flt_HealthRegen, IO_Flt_Damage, IO_Flt_MaxWindhorn, IO_Flt_WindhornRegen, IO_Flt_WindhornSpoil, IO_Flt_WindhornDelay, IO_FltA1_AnimationSpeed);
+                            LiveOpsConfigData liveOps = await LoadAndSyncConfigAsync();
 
-                            MapManager.Instance.LiveOpsRequest(IO_FltA1_PowerUpSpeedLimits, IO_FltA1_PowerUpLifeLimits);
+                            CharacterManager.Instance.LiveOpsRequest(IO_LOCD_Config.MaxHealth, IO_LOCD_Config.HealthRegen, IO_LOCD_Config.Damage, IO_LOCD_Config.MaxWindhorn, IO_LOCD_Config.WindhornRegen, IO_LOCD_Config.WindhornSpoil, IO_LOCD_Config.WindhornDelay, IO_LOCD_Config.AnimationSpeed);
 
-                            BulletManager.Instance.LiveOpsRequest(IO_Flt_RelocationWait, IO_Flt_ShootoutWait);
+                            MapManager.Instance.LiveOpsRequest(IO_LOCD_Config.PowerUpSpeedLimits, IO_LOCD_Config.PowerUpLifeLimits);
+
+                            BulletManager.Instance.LiveOpsRequest(IO_LOCD_Config.RelocationWait, IO_LOCD_Config.ShootoutWait);
                         break;
                     }
                 }
@@ -133,7 +90,78 @@ public class LiveOpsManager : BaseManager<CharacterManager>
                 // Variables //
             }
         #endregion Override Methods
-        #region    Custom Methods
-        #endregion Custom Methods
+        #region    Custom LiveOps Methods
+        public async Task<LiveOpsConfigData> LoadAndSyncConfigAsync()
+        {
+            // 1. If Room Properties already have the config (Master finished early), apply immediately
+            if (PhotonNetwork.CurrentRoom != null &&
+                PhotonNetwork.CurrentRoom.CustomProperties.TryGetValue(Str_C_RoomConfigKey, out object existingJson))
+            {
+                ApplyJson((string)existingJson);
+                return IO_LOCD_Config;
+            }
+
+            _configTcs ??= new TaskCompletionSource<LiveOpsConfigData>();
+
+            // 2. Only Master Client fetches from GitHub Gist so every player shares the exact same snapshot
+            if (PhotonNetwork.IsMasterClient)
+            {
+                await FetchGistOnMasterAsync();
+            }
+
+            // 3. Both Master and Clients wait until OnRoomPropertiesUpdate resolves _configTcs
+            return await _configTcs.Task;
+        }
+
+        private async Task FetchGistOnMasterAsync()
+        {
+            // Append timestamp cache-buster so GitHub CDN returns your latest Gist edit immediately
+            string cacheBustedUrl = $"{_gistRawUrl}?t={DateTimeOffset.UtcNow.ToUnixTimeSeconds()}";
+
+            using (UnityWebRequest request = UnityWebRequest.Get(cacheBustedUrl))
+            {
+                request.timeout = 10;
+                var op = request.SendWebRequest();
+
+                while (!op.isDone)
+                {
+                    await Task.Yield();
+                }
+
+                string jsonPayload;
+                if (request.result == UnityWebRequest.Result.Success && !string.IsNullOrWhiteSpace(request.downloadHandler.text))
+                {
+                    jsonPayload = request.downloadHandler.text;
+                }
+                else
+                {
+                    Debug.LogWarning($"[LiveOps] Gist fetch failed ({request.error}). Using fallback defaults.");
+                    jsonPayload = JsonUtility.ToJson(new LiveOpsConfigData());
+                }
+
+                // Replicate to all connected clients + persist in room for late joiners
+                PhotonNetwork.CurrentRoom.SetCustomProperties(new Hashtable
+                {
+                    { Str_C_RoomConfigKey, jsonPayload }
+                });
+            }
+        }
+
+        public override void OnRoomPropertiesUpdate(Hashtable propertiesThatChanged)
+        {
+            if (propertiesThatChanged.TryGetValue(Str_C_RoomConfigKey, out object rawJson))
+            {
+                ApplyJson((string)rawJson);
+                _configTcs?.TrySetResult(IO_LOCD_Config);
+            }
+        }
+
+        private void ApplyJson(string json)
+        {
+            IO_LOCD_Config = JsonUtility.FromJson<LiveOpsConfigData>(json);
+            R_Bool_IsConfigReady = true;
+            Debug.Log($"[LiveOps] Synced -> MaxHP: {IO_LOCD_Config.MaxHealth}, Damage: {IO_LOCD_Config.Damage}, P.Up SpeedLimits: [{IO_LOCD_Config.PowerUpSpeedLimits[0]}, {IO_LOCD_Config.PowerUpSpeedLimits[1]}]");
+        }
+        #endregion Custom LiveOps Methods
     #endregion Methods
 }

@@ -23,7 +23,7 @@ public class GUIBar_Windhorn : GUIBar
             public async override void OnStartUp()
             #pragma warning restore CS1998
             {
-                I_Flt_Max = MasterManager.Instance.LiveOpsManager.MaxWindhorn;
+                I_Flt_Max = MasterManager.Instance.LiveOpsManager.IO_LOCD_Config.MaxWindhorn;
                 R_Flt_Current = 1;
                 Flt_WaitTime = _waitTime;
                 Flt_Timer = 0;
@@ -63,7 +63,7 @@ public class GUIBar_Windhorn : GUIBar
                         ResetAnimBooleans(0); // -1: None / 0: IsEnemyHiding / 1: WasWindhornUsed / 2: ??? //
                     R_Flt_Current = (R_Flt_Current >= I_Flt_Max) ?
                                         (I_Flt_Max) :
-                                        R_Flt_Current + MasterManager.Instance.LiveOpsManager.WindhornRegen;
+                                        R_Flt_Current + MasterManager.Instance.LiveOpsManager.IO_LOCD_Config.WindhornRegen;
                     
                     UpdateAnimator();
                 }
