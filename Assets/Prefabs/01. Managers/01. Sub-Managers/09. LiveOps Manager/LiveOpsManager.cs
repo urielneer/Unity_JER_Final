@@ -12,7 +12,7 @@ using UnityEngine.SceneManagement;
     [Serializable]
     public class LiveOpsConfigData
     {
-        [SerializeField] private float _maxHealth = 100f;
+        [SerializeField] private float _maxHealth = 30f;
         [SerializeField] private float _healthRegen = 5f;
         [SerializeField] private float _damage = 20f;
         [SerializeField] private float _maxWindhorn = 50f;
