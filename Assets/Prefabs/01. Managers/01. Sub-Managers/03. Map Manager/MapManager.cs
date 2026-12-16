@@ -188,8 +188,8 @@ public class MapManager : BaseManager<MapManager>
                                             break;
                                     }
                             // Haystack //
-                                I_Anim_A1_HaystackAnimator[0].speed = LiveOpsManager.Instance.IO_LOCD_Config.AnimationSpeed[9];
-                                I_Anim_A1_HaystackAnimator[1].speed = LiveOpsManager.Instance.IO_LOCD_Config.AnimationSpeed[9];
+                                I_Anim_A1_HaystackAnimator[0].speed = LiveOpsManager.Instance.IO_LOCD_Config.AnimationSpeed[10];
+                                I_Anim_A1_HaystackAnimator[1].speed = LiveOpsManager.Instance.IO_LOCD_Config.AnimationSpeed[10];
                         break;
                     }
             }

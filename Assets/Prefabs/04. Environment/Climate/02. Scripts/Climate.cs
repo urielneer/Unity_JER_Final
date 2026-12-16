@@ -12,6 +12,6 @@ public class Climate : MonoBehaviour
         _animator.SetInteger("Type", Int_Index); 
         _animator.speed = 0f;
         _animator.Update(0.01f);
-        _animator.speed = LiveOpsManager.Instance.IO_LOCD_Config.AnimationSpeed[8];
+        _animator.speed = LiveOpsManager.Instance.IO_LOCD_Config.AnimationSpeed[9];
     }
 }

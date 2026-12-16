@@ -681,7 +681,7 @@ R_Bool_IsReloading    +" || // Stop If Reloading //\n"
                                              true : false;
                     R_Bool_IsFullReloading = (Int_Input == 7) ?
                                              true : false;
-                R_Int_MovementSpeedIndex = Int_Input;
+                R_Int_MovementSpeedIndex = Int_Input + 1;
             }
             public void UpdateAnimator()
             {

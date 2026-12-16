@@ -117,7 +117,7 @@ public class BulletManager : BaseManager<BulletManager>
                         Animator I_Anim_PowerUp = Ctm_Bllt_Own.GetComponent<Animator>();
                         I_Anim_PowerUp.speed = 0f;
                         I_Anim_PowerUp.Update(0f);
-                        I_Anim_PowerUp.speed = LiveOpsManager.Instance.IO_LOCD_Config.AnimationSpeed[11];
+                        I_Anim_PowerUp.speed = LiveOpsManager.Instance.IO_LOCD_Config.AnimationSpeed[12];
                 #endregion Spawn
             }
         #endregion Custom Methods

@@ -287,6 +287,18 @@ PrefabInstance:
       propertyPath: _allClimates.Array.size
       value: 5
       objectReference: {fileID: 0}
+    - target: {fileID: 7949498788757854981, guid: 5e9dff95926649747b9531d18df0a111, type: 3}
+      propertyPath: _haystackAnimator.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 7949498788757854981, guid: 5e9dff95926649747b9531d18df0a111, type: 3}
+      propertyPath: '_haystackAnimator.Array.data[0]'
+      value: 
+      objectReference: {fileID: 6786819516378890747}
+    - target: {fileID: 7949498788757854981, guid: 5e9dff95926649747b9531d18df0a111, type: 3}
+      propertyPath: '_haystackAnimator.Array.data[1]'
+      value: 
+      objectReference: {fileID: 7905005499561906326}
     - target: {fileID: 8676704875766064866, guid: 5e9dff95926649747b9531d18df0a111, type: 3}
       propertyPath: m_Name
       value: Map Manager
@@ -1813,7 +1825,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3998762188686847156, guid: 17accd5d5f098a74d86a721d10024cc9, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: -0
+      value: -20
       objectReference: {fileID: 0}
     - target: {fileID: 4007904144330643462, guid: 17accd5d5f098a74d86a721d10024cc9, type: 3}
       propertyPath: m_AnchorMax.y
@@ -3423,6 +3435,11 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 514308209644847806, guid: 17accd5d5f098a74d86a721d10024cc9, type: 3}
   m_PrefabInstance: {fileID: 6584163488617939563}
   m_PrefabAsset: {fileID: 0}
+--- !u!95 &6786819516378890747 stripped
+Animator:
+  m_CorrespondingSourceObject: {fileID: 391819398074631056, guid: 17accd5d5f098a74d86a721d10024cc9, type: 3}
+  m_PrefabInstance: {fileID: 6584163488617939563}
+  m_PrefabAsset: {fileID: 0}
 --- !u!114 &7404714212990673185 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 4439829699714294602, guid: 17accd5d5f098a74d86a721d10024cc9, type: 3}
@@ -3437,5 +3454,10 @@ MonoBehaviour:
 --- !u!95 &7465357246857797410 stripped
 Animator:
   m_CorrespondingSourceObject: {fileID: 4379155879647485257, guid: 17accd5d5f098a74d86a721d10024cc9, type: 3}
+  m_PrefabInstance: {fileID: 6584163488617939563}
+  m_PrefabAsset: {fileID: 0}
+--- !u!95 &7905005499561906326 stripped
+Animator:
+  m_CorrespondingSourceObject: {fileID: 3957429666491323133, guid: 17accd5d5f098a74d86a721d10024cc9, type: 3}
   m_PrefabInstance: {fileID: 6584163488617939563}
   m_PrefabAsset: {fileID: 0}

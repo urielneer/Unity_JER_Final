@@ -22,12 +22,12 @@ using UnityEngine.SceneManagement;
         [SerializeField] private float[] _powerUpSpeedLimits = new float[] { 3f, 7f };
         [SerializeField] private float[] _powerUpLifeLimits = new float[] { 8f, 15f };
         [SerializeField] private float[] _animationSpeed = new float[] { 1f, 1.25f };
-            // 00: Hide | 01: Damaged | 02: Stunned | 03: Shooting | 04: Reloading | 05: Windhorning | 06: Healing | 07: FullReloading // X
-            // 08: Climate | 09: Haystack //
-            // 10: PowerUp //
-            // 11: Bullet  //
-            // 12: Health Idle | 13: Health Damage | 14: Health Death | 15: Health Heal //
-            // 16: Windhorn Idle | 17: Windhorn Increase | 18: Windhorn Empty //
+            // 00: Idle | 01: Hide | 02: Damaged | 03: Stunned | 04: Shooting | 05: Reloading | 06: Windhorning | 07: Healing | 08: FullReloading //
+            // 09: Climate | 10: Haystack //
+            // 11: PowerUp //
+            // 12: Bullet  //
+            // 13: Health Idle | 14: Health Damage | 15: Health Death | 16: Health Heal //
+            // 17: Windhorn Idle | 18: Windhorn Increase | 19: Windhorn Empty //
         [SerializeField] private float _relocationWait = 2f;
         [SerializeField] private float _shootoutWait = 0.75f;
         public float MaxHealth => _maxHealth;

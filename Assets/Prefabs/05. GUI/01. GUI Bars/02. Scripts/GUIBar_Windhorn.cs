@@ -89,7 +89,7 @@ public class GUIBar_Windhorn : GUIBar
                                         true : false;
                     Bool_WasWindhornUsed    = (Int_Input == 1) ?
                                         true : false;
-                    R_Int_MovementSpeedIndex = 16 + 1 + Int_Input;
+                    R_Int_MovementSpeedIndex = 18 + Int_Input;
                 }
                 public override void UpdateAnimator()
                 {

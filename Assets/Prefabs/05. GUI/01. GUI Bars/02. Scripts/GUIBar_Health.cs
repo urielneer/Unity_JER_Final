@@ -90,7 +90,7 @@ public class GUIBar_Health : GUIBar
                                         true : false;
                     Bool_IsHealing = (Int_Input == 2) ?
                                         true : false;
-                    R_Int_MovementSpeedIndex = 12 + 1 + Int_Input;
+                    R_Int_MovementSpeedIndex = 14 + Int_Input;
                 }
                 public override void UpdateAnimator()
                 {
