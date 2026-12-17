@@ -108,9 +108,9 @@ Debug.Log("B");
                 if (CharacterManager.Instance.ColorIndex[0] + 1 >= CharacterManager.Instance.Colors.Length)
 {
                     if (0 == CharacterManager.Instance.ColorIndex[1])
-                        CharacterManager.Instance.ColorIndex[0] = 0;
+                        CharacterManager.Instance.ColorUpdate(0);
                     else
-                        CharacterManager.Instance.ColorIndex[0] = 1;
+                        CharacterManager.Instance.ColorUpdate(1);
 Debug.Log("C");
 }
 
@@ -121,6 +121,13 @@ Debug.Log(CharacterManager.Instance.ColorIndex[0]);
                     Button.image.color = (CharacterManager.Instance.Colors[CharacterManager.Instance.ColorIndex[0]]);
 Debug.Log("D");
 }
+            }
+            public void SetAllColors()
+            {
+                Transform Tfrm_Parent = this.transform.parent;
+                Tfrm_Parent.GetChild(0).gameObject.GetComponent<MenuListElementPlayer>().Button.image.color = (CharacterManager.Instance.Colors[CharacterManager.Instance.ColorIndex[0]]);
+                Tfrm_Parent.GetChild(1).gameObject.GetComponent<MenuListElementPlayer>().Button.image.color = (CharacterManager.Instance.Colors[CharacterManager.Instance.ColorIndex[0]]);
+
             }
         #endregion Custom Methods
     #endregion Methods
