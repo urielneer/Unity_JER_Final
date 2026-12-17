@@ -159,6 +159,11 @@ public class PlayerCharacter : BasePlayer, IPunObservable
                     R_Bool_AreActionsBlocked = false;
                 // Children StartUp //
                     I_Aim_Own.OnStartUp();
+
+                
+                    ResetAnimBooleans(true, -1); // -1: None / 0: IsHidden? / 1: IsDamaged? / 2: IsShooting? / 3: IsReloading? / 4: IsWindhorning? / 5: IsStunned? / 6: Healing PU / 7: FullReload PU //
+                    ForciblyResetLocation();
+                    UpdateAnimator();
             }
             #pragma warning disable CS1998
             public async override void OnUpdate(float Flt_DT)

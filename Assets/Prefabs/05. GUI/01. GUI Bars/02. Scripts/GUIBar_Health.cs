@@ -27,6 +27,7 @@ public class GUIBar_Health : GUIBar
                 R_Flt_Current = I_Flt_Max;
                 base.OnStartUp();
                 ResetAnimBooleans(-1); // -1: None / 0: IsDamaged / 1: IsDead / 2: IsHealing / 3: ??? //
+                UpdateAnimator();
                 // Variables //
             }
             #pragma warning disable CS1998

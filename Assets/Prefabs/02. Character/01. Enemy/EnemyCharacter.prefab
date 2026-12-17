@@ -348,7 +348,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyCharacter
   _animator: {fileID: 2080773630502947327}
-  _movementSpeed: 0
+  _color: {fileID: 6519898156636761911}
   _movementCoyoteTime: 4
   _aim: {fileID: 0}
 --- !u!114 &4648583877053211112
