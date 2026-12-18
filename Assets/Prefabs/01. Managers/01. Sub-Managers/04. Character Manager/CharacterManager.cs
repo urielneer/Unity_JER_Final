@@ -38,8 +38,8 @@ public class CharacterManager : BaseManager<CharacterManager>
             [SerializeField] Color[] _colors = {Color.red, Color.blue};
             Color[] I_ClrA1_Colors;
             public Color[] Colors => I_ClrA1_Colors;
-            int[] R_IntA1_ColorIndex = { 0, 1 };
-            public int[] ColorIndex => R_IntA1_ColorIndex;
+            int R_Int_ColorIndex = -1;
+            public int ColorIndex => R_Int_ColorIndex;
             [SerializeField] private float _shootCooldown;
             float IO_Flt_ShootCooldown;
             public float ShootCooldown => IO_Flt_ShootCooldown;
@@ -141,7 +141,10 @@ public class CharacterManager : BaseManager<CharacterManager>
             }
             public void ColorUpdate(int Int_Index)
             {
-                R_IntA1_ColorIndex[0] = Int_Index;
+                //if (!PhotonNetwork.IsMasterClient)
+                //    GetComponent<PhotonView>().RPC(nameof(RPC_RequestEnemyColor), RpcTarget.MasterClient); 
+
+                R_Int_ColorIndex = Int_Index;
                 GetComponent<PhotonView>().RPC(nameof(RPC_CharacterColor), RpcTarget.Others, Int_Index); 
             }
             public void LiveOpsRequest(float Flt_MaxHealth, float Flt_HealthRegen, float Flt_Damage, float Flt_MaxWindhorn, float Flt_WindhornRegen, float Flt_WindhornSpoil, float Flt_WindhornDelay, float[] FltA1_AnimationSpeed)
@@ -228,7 +231,7 @@ public class CharacterManager : BaseManager<CharacterManager>
                     [PunRPC]
                     private void RPC_CharacterColor(int Int_Input)
                     {
-                        R_IntA1_ColorIndex[1] = Int_Input;
+                        //R_IntA1_ColorIndex[1] = Int_Input;
                         ((EnemyCharacter) EnemyPlayer).ChangeColor(Int_Input);
                     }
                     public void UpdateAllCharacterManagers(Hashtable Hsh_Input)

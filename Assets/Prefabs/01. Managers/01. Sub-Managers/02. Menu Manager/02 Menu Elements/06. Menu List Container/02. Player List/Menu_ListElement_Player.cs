@@ -43,13 +43,10 @@ public class MenuListElementPlayer : BaseMenuListElement
                     MasterContainer.AddNewElement(I_BML_Element);
                     if (CharacterManager.Instance != null)
                     {
-                        if (PhotonNetwork.IsMasterClient)
-                             CharacterManager.Instance.ColorUpdate(0);
-                        else
-                        {
-                             CharacterManager.Instance.ColorUpdate(CharacterManager.Instance.ColorIndex[0]);
-                             ChangeColor();
-                        }
+                        if (!PhotonNetwork.IsMasterClient)
+                            this.transform.parent.gameObject.GetComponent<MenuListContainerPlayer>().RequestMasterColorUpdate();
+                        CharacterManager.Instance.ColorUpdate(-1);
+                        //StartChangeColor();
                     }
                 return this;
             }
@@ -70,8 +67,6 @@ public class MenuListElementPlayer : BaseMenuListElement
                 // Redraw //
                     I_BML_Element.RedrawElement();
                     I_BML_Element.SetColor(I_Clr_A1_Font[0], I_Clr_A1_Font[1]);
-                if (CharacterManager.Instance != null)
-                    Button.image.color = (CharacterManager.Instance.Colors[CharacterManager.Instance.ColorIndex[0]]);
             }
             public override void Overwrite(string Str_Input)
             {
@@ -92,42 +87,80 @@ public class MenuListElementPlayer : BaseMenuListElement
             }
         #endregion Override Methods
         #region    Custom Methods
-            public void ChangeColor()
+            public void StartChangeColor()
             {
-                if (CharacterManager.Instance.ColorIndex[0] +1 == CharacterManager.Instance.ColorIndex[1])
-{
-                    CharacterManager.Instance.ColorUpdate(CharacterManager.Instance.ColorIndex[0]+2);
-Debug.Log("A");
-}
-                else
-{
-                    CharacterManager.Instance.ColorUpdate(CharacterManager.Instance.ColorIndex[0]+1);
-Debug.Log("B");
-}
-
-                if (CharacterManager.Instance.ColorIndex[0] + 1 >= CharacterManager.Instance.Colors.Length)
-{
-                    if (0 == CharacterManager.Instance.ColorIndex[1])
-                        CharacterManager.Instance.ColorUpdate(0);
-                    else
-                        CharacterManager.Instance.ColorUpdate(1);
-Debug.Log("C");
-}
-
-                
-                if (CharacterManager.Instance != null)
-{
-Debug.Log(CharacterManager.Instance.ColorIndex[0]);
-                    Button.image.color = (CharacterManager.Instance.Colors[CharacterManager.Instance.ColorIndex[0]]);
-Debug.Log("D");
-}
+                this.transform.parent.gameObject.GetComponent<MenuListContainerPlayer>().StartChangeColor();
             }
-            public void SetAllColors()
+            public void ChangeColor(int Int_Other)
             {
-                Transform Tfrm_Parent = this.transform.parent;
-                Tfrm_Parent.GetChild(0).gameObject.GetComponent<MenuListElementPlayer>().Button.image.color = (CharacterManager.Instance.Colors[CharacterManager.Instance.ColorIndex[0]]);
-                Tfrm_Parent.GetChild(1).gameObject.GetComponent<MenuListElementPlayer>().Button.image.color = (CharacterManager.Instance.Colors[CharacterManager.Instance.ColorIndex[0]]);
+                int Int_Self = CharacterManager.Instance.ColorIndex;
 
+                if (CharacterManager.Instance != null)
+                {
+Debug.Log("A: "+ Int_Self);
+                    // Next //
+Debug.Log("1)"+(Int_Self+1)+" == "+(Int_Other));
+                        if (Int_Self +1 == Int_Other)
+{
+Debug.Log("   B: "+ (Int_Self+2));
+                            CharacterManager.Instance.ColorUpdate(Int_Self+2);
+}
+                        else
+{
+Debug.Log(   "C: "+ (Int_Self+1));
+                            CharacterManager.Instance.ColorUpdate(Int_Self+1);
+}
+                    // Out Of Bounds //
+Debug.Log("2)" + (Int_Self+1)+" >= "+(CharacterManager.Instance.Colors.Length));
+                        if (Int_Self+1 >= CharacterManager.Instance.Colors.Length)
+{ 
+Debug.Log("   2.1) 0 >= "+(Int_Other));
+                            if (0 >= Int_Other)
+{
+Debug.Log("      D: "+ 0);
+                                CharacterManager.Instance.ColorUpdate(0);
+}
+                            else
+{
+Debug.Log("      E: "+ 1);
+                                CharacterManager.Instance.ColorUpdate(1);
+}      
+}
+                    // Color Update //  
+                        SetAllColors(Int_Other); 
+                }
+            }
+            public void SetAllColors(int Int_Other)
+            {
+                Transform Tfrm_Parent = this.transform;
+                int Int_Self = CharacterManager.Instance.ColorIndex;
+Debug.Log("F: " + Int_Self + " / " + Int_Other);
+                    Tfrm_Parent.GetChild(0).gameObject.GetComponent<MenuListElementPlayer>().Button.image.color = (PhotonNetwork.IsMasterClient) ?
+                                                                                                                      (
+                                                                                                                          (Int_Self != -1) ?
+                                                                                                                              (CharacterManager.Instance.Colors[Int_Self]) :
+                                                                                                                              (CharacterManager.Instance.Colors[0])
+                                                                                                                      ) :
+                                                                                                                      (
+                                                                                                                          (Int_Other != -1) ?
+                                                                                                                              (CharacterManager.Instance.Colors[Int_Other]) :
+                                                                                                                              (CharacterManager.Instance.Colors[0])
+                                                                                                                      );
+                if (Tfrm_Parent.childCount > 1)
+                {
+                    this.transform.parent.gameObject.GetComponent<MenuListContainerPlayer>().RequestMasterColorUpdate();
+                    Tfrm_Parent.GetChild(1).gameObject.GetComponent<MenuListElementPlayer>().Button.image.color = (PhotonNetwork.IsMasterClient) ?
+                                                                                                                      (
+                                                                                                                          (Int_Other != -1) ?
+                                                                                                                              (CharacterManager.Instance.Colors[Int_Other]) :
+                                                                                                                              (CharacterManager.Instance.Colors[0])
+                                                                                                                      ) :
+                                                                                                                      (
+                                                                                                                          (Int_Self != -1) ?
+                                                                                                                              (CharacterManager.Instance.Colors[Int_Self]) :
+                                                                                                                              (CharacterManager.Instance.Colors[0])
+                                                                                                                      );
+                }
             }
         #endregion Custom Methods
     #endregion Methods

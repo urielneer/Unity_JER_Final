@@ -36,7 +36,7 @@ public class MenuManager : BaseManager<CharacterManager>
                     switch (SceneManager.GetActiveScene().buildIndex) 
                     {
                         case 0:
-/* ! */                     ((MenuTypeTitle) GetMenuReference("TitleMenu")).Name.Overwrite("???");
+/* ! */                     ((MenuTypeTitle) GetMenuReference("TitleMenu")).Name.Overwrite("Vaquero");
                             ((MenuTypeCreateRoom) GetMenuReference("CreateRoomMenu")).RoomNameField.Overwrite(PhotonNetwork.LocalPlayer.NickName+"\'s Room");
                         break;
                         case 2: // Level //

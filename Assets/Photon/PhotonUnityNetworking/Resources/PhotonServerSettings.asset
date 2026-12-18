@@ -88,6 +88,11 @@ MonoBehaviour:
   - RPC_SynchronizeTimer
   - RPC_CharacterColor
   - RPC_InformClimateCompletion
+  - RPC_SetAllColors
+  - RPC_RequestMasterColorUpdate
+  - RPC_RecieveEnemyColor
+  - RPC_RequestEnemyColor
+  - RPC_UpdateMasterColorUpdate
   DisableAutoOpenWizard: 1
   ShowSettings: 1
   DevRegionSetOnce: 0

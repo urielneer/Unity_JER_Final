@@ -100,6 +100,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 3910809519287456573, guid: b229aea409899304188794541acaa73e, type: 3}
       insertIndex: 3
       addedObject: {fileID: 7287306644247008389}
+    - targetCorrespondingSourceObject: {fileID: 3910809519287456573, guid: b229aea409899304188794541acaa73e, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2020239225352551705}
   m_SourcePrefab: {fileID: 100100000, guid: b229aea409899304188794541acaa73e, type: 3}
 --- !u!1 &5649709520997599879 stripped
 GameObject:
@@ -119,3 +122,25 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MenuListContainerPlayer
   _prefab: {fileID: 2987022177990246739, guid: d1b263268b7dc6440ad2e0079003aa50, type: 3}
+--- !u!114 &2020239225352551705
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5649709520997599879}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aa584fbee541324448dd18d8409c7a41, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: PhotonUnityNetworking::Photon.Pun.PhotonView
+  ObservedComponentsFoldoutOpen: 1
+  Group: 0
+  prefixField: -1
+  Synchronization: 3
+  OwnershipTransfer: 0
+  observableSearch: 2
+  ObservedComponents: []
+  sceneViewId: 0
+  InstantiationId: 0
+  isRuntimeInstantiated: 0

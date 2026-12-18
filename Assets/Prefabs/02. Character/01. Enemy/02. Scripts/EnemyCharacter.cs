@@ -129,8 +129,7 @@ public class EnemyCharacter : BasePlayer, IPunObservable
 
                     ResetAnimBooleans(true, -1); // -1: None / 0: IsHidden? / 1: IsDamaged? / 2: IsShooting? / 3: IsReloading? / 4: IsWindhorning? / 5: IsStunned? / 6: Healing PU / 7: FullReload PU //
                     ForciblyResetLocation();
-                    UpdateAnimator();
-
+                    I_Anim_Character.speed = LiveOpsManager.Instance.IO_LOCD_Config.AnimationSpeed[0];
             }
             #pragma warning disable CS1998
             public async override void OnUpdate(float Flt_DT)
@@ -155,7 +154,9 @@ public class EnemyCharacter : BasePlayer, IPunObservable
         #region    Custom Methods
             public void ChangeColor(int Int_Index)
             {
-                I_Img_color.color = (MasterManager.Instance.CharacterManager.Colors[Int_Index]);
+                I_Img_color.color = (Int_Index != -1) ?
+                                        (MasterManager.Instance.CharacterManager.Colors[Int_Index]) :
+                                        (MasterManager.Instance.CharacterManager.Colors[0]);
             }
             #region    Network Methods
                 #region    Send Notification
