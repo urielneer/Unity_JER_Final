@@ -5,6 +5,7 @@ public class BaseMenuElement : MonoBehaviour
 {
     #region    Variables
         protected ElementMasterContainer MasterContainer = null;
+        public E_MenuElementType Type = E_MenuElementType.Null;
     #endregion Variables
     #region    Methods
         #region    Unity Methods
@@ -24,6 +25,7 @@ public class BaseMenuElement : MonoBehaviour
             }
         #endregion Unity Methods
         #region    Override Methods
+            public virtual void OverwritePlaceholder(string Str_Input) {}
             public virtual void Overwrite(string Str_Input) {}
             public virtual void Overwrite(object Obj_Input) {}
             public virtual void RedrawElement() {}

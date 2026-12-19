@@ -225,7 +225,6 @@ public class GameManager : BaseManager<GameManager>
                     // Menu Manager Communication // 
                         Ctm_MTWR_Reference.LeftRoom(PhotonNetwork.LocalPlayer.NickName);
                         Ctm_MTH_Reference.LeftRoom();
-                        Ctm_MTSB_Reference.LeftRoom();
                 }
                 public void JoinRoom()
                 {
@@ -236,7 +235,6 @@ public class GameManager : BaseManager<GameManager>
                     // Menu Manager Communication // 
                         Ctm_MTWR_Reference.JoinRoom();
                         Ctm_MTH_Reference.JoinRoom();
-                        Ctm_MTSB_Reference.JoinRoom();
                 }
                 public void GameStart()
                 {
@@ -247,7 +245,6 @@ public class GameManager : BaseManager<GameManager>
                         MenuTypeScoreBoard Ctm_MTSB_Reference = (MasterManager.Instance.MenuManager.GetMenuReference("Scoreboard")).gameObject.GetComponent<MenuTypeScoreBoard>();
                     // Menu Manager Communication // 
                         Ctm_MTH_Reference.GameStart();
-                        Ctm_MTSB_Reference.GameStart();
                         OnStartUp();
                     MasterManager.Instance.InputManager.EnableInputPlayerActions();
                     Debug.Log("[Game Manager] Status: 'Game Started'");
@@ -259,7 +256,6 @@ public class GameManager : BaseManager<GameManager>
                         MenuTypeScoreBoard Ctm_MTSB_Reference = (MasterManager.Instance.MenuManager.GetMenuReference("Scoreboard")).gameObject.GetComponent<MenuTypeScoreBoard>();
                     // Menu Manager Communication // 
                         Ctm_MTH_Reference.GameEnd();
-                        Ctm_MTSB_Reference.GameEnd();
                     MasterManager.Instance.InputManager.DisableInputPlayerActions();
                     Debug.Log("[Game Manager] Status: 'Game Over'");
                 }

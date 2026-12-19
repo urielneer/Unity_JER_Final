@@ -141,9 +141,6 @@ public class CharacterManager : BaseManager<CharacterManager>
             }
             public void ColorUpdate(int Int_Index)
             {
-                //if (!PhotonNetwork.IsMasterClient)
-                //    GetComponent<PhotonView>().RPC(nameof(RPC_RequestEnemyColor), RpcTarget.MasterClient); 
-
                 R_Int_ColorIndex = Int_Index;
                 GetComponent<PhotonView>().RPC(nameof(RPC_CharacterColor), RpcTarget.Others, Int_Index); 
             }

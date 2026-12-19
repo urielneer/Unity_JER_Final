@@ -10,6 +10,7 @@ public class BaseMenuInputField : BaseMenuElement
             private Color I_Clr_Background;
             [SerializeField] private Color[] _fontColor = {new Color(), new Color()};
             private Color[] I_Clr_A1_Font;
+            [SerializeField] private TMP_Text I_IT_Placeholder;
         #region    Manager-To-Manager Data
             protected TMP_InputField O_IFld_Input;
             public TMP_InputField InputField => O_IFld_Input;
@@ -51,6 +52,11 @@ public class BaseMenuInputField : BaseMenuElement
             {
                 base.Overwrite(Str_Input);
                 O_IFld_Input.text = Str_Input;
+            }
+            public override void OverwritePlaceholder(string Str_Input)
+            {
+                base.OverwritePlaceholder(Str_Input);
+                I_IT_Placeholder.text = Str_Input;
             }
             public override void RedrawElement()
             {

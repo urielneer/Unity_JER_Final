@@ -13,6 +13,10 @@ PrefabInstance:
       value: "\u200B"
       objectReference: {fileID: 0}
     - target: {fileID: 666637336990630997, guid: ce77020b3fc42b94fb46b834176f41c9, type: 3}
+      propertyPath: m_fontColor.a
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 666637336990630997, guid: ce77020b3fc42b94fb46b834176f41c9, type: 3}
       propertyPath: m_fontColor32.rgba
       value: 0
       objectReference: {fileID: 0}
@@ -117,12 +121,44 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 3719682205494497796, guid: ce77020b3fc42b94fb46b834176f41c9, type: 3}
+      propertyPath: m_fontColor.a
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3719682205494497796, guid: ce77020b3fc42b94fb46b834176f41c9, type: 3}
+      propertyPath: m_fontColor.b
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3719682205494497796, guid: ce77020b3fc42b94fb46b834176f41c9, type: 3}
+      propertyPath: m_fontColor.g
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3719682205494497796, guid: ce77020b3fc42b94fb46b834176f41c9, type: 3}
+      propertyPath: m_fontColor.r
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3719682205494497796, guid: ce77020b3fc42b94fb46b834176f41c9, type: 3}
       propertyPath: m_fontColor32.rgba
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5120737042835899623, guid: ce77020b3fc42b94fb46b834176f41c9, type: 3}
       propertyPath: m_Name
       value: IField_TextOnly_Default Variant
+      objectReference: {fileID: 0}
+    - target: {fileID: 5448896269799715293, guid: ce77020b3fc42b94fb46b834176f41c9, type: 3}
+      propertyPath: m_Color.a
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5448896269799715293, guid: ce77020b3fc42b94fb46b834176f41c9, type: 3}
+      propertyPath: m_Color.b
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5448896269799715293, guid: ce77020b3fc42b94fb46b834176f41c9, type: 3}
+      propertyPath: m_Color.g
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5448896269799715293, guid: ce77020b3fc42b94fb46b834176f41c9, type: 3}
+      propertyPath: m_Color.r
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: 3029311080537658854, guid: ce77020b3fc42b94fb46b834176f41c9, type: 3}
@@ -154,3 +190,15 @@ MonoBehaviour:
   _fontColor:
   - {r: 0, g: 0, b: 0, a: 0}
   - {r: 0, g: 0, b: 0, a: 0}
+  I_IT_Placeholder: {fileID: 6786066696461648604}
+--- !u!114 &6786066696461648604 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3719682205494497796, guid: ce77020b3fc42b94fb46b834176f41c9, type: 3}
+  m_PrefabInstance: {fileID: 7904385753942315224}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI

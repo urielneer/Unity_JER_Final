@@ -12,8 +12,8 @@ public class MenuListContainerPlayer : BaseMenuListContainer
         [Header("Player List Container Settings")]
             [SerializeField] MenuListElementPlayer _prefab;
             MenuListElementPlayer Ctm_MLEP_Prefab;
-            int Int_TempOtherColor;
-            TaskCompletionSource<bool> R_Bool_RequestCompleted;
+            int[] Int_A1_ColorIndexes = new int[] { 0, 0 };
+            public int[] ColorIndexes => Int_A1_ColorIndexes;
     #endregion Variables
     #region    Methods
         #region    Unity Methods
@@ -51,30 +51,41 @@ public class MenuListContainerPlayer : BaseMenuListContainer
                     return Ctm_MLEP_Temp;
             }
 
-            public void RequestMasterColorUpdate()
+            public void UpdateColorIndex(int[] Int_A1_Index)
             {
-                GetComponent<PhotonView>().RPC(nameof(RPC_UpdateMasterColorUpdate), RpcTarget.MasterClient); 
+                Int_A1_ColorIndexes[Int_A1_Index[0]] = Int_A1_Index[1];
+                GetComponent<PhotonView>().RPC(nameof(RPC_UpdateColorIndex), RpcTarget.Others, Int_A1_Index[1]); 
             }
             [PunRPC]
-            private void RPC_UpdateMasterColorUpdate()
+            public void RPC_UpdateColorIndex(int Int_Index)
             {
-                CharacterManager.Instance.ColorUpdate(CharacterManager.Instance.ColorIndex);
+                transform.GetChild((PhotonNetwork.IsMasterClient) ? 1 : 0).gameObject.GetComponent<MenuListElementPlayer>().UpdateColorIndex(Int_Index);
             }
 
-            public void StartChangeColor()
+            public void SetAllColors()
             {
-                GetComponent<PhotonView>().RPC(nameof(RPC_RequestEnemyColor), RpcTarget.Others); 
-            }   
-            [PunRPC]
-            private void RPC_RequestEnemyColor()
-            {
-                GetComponent<PhotonView>().RPC(nameof(RPC_RecieveEnemyColor), RpcTarget.Others, CharacterManager.Instance.ColorIndex);
+                GetComponent<PhotonView>().RPC(nameof(RPC_SetAllColors), RpcTarget.All); 
             }
             [PunRPC]
-            private void RPC_RecieveEnemyColor(int Int_Input)
+            public void RPC_SetAllColors()
             {
-                Int_TempOtherColor = Int_Input;
-                this.transform.GetChild((PhotonNetwork.IsMasterClient) ? 1 : 0).gameObject.GetComponent<MenuListElementPlayer>().ChangeColor(Int_TempOtherColor);
+                Transform Tfrm_Parent = this.transform;
+                int Int_Master = CharacterManager.Instance.ColorIndex;
+                    Tfrm_Parent.GetChild(0).gameObject.GetComponent<MenuListElementPlayer>().Button.image.color = (Tfrm_Parent.GetChild(0).gameObject.GetComponent<MenuListElementPlayer>().ColorIndex != -1) ?
+                                                                                                                    (CharacterManager.Instance.Colors[Tfrm_Parent.GetChild(0).gameObject.GetComponent<MenuListElementPlayer>().ColorIndex]) :
+                                                                                                                    Color.black;
+                if (Tfrm_Parent.childCount > 1)
+                {
+                    Tfrm_Parent.GetChild(1).gameObject.GetComponent<MenuListElementPlayer>().Button.image.color = (Tfrm_Parent.GetChild(1).gameObject.GetComponent<MenuListElementPlayer>().ColorIndex != -1) ?
+                                                                                                                    (CharacterManager.Instance.Colors[Tfrm_Parent.GetChild(1).gameObject.GetComponent<MenuListElementPlayer>().ColorIndex]) :
+                                                                                                                    Color.black;
+            
+Debug.Log("F: " + Tfrm_Parent.GetChild(0).gameObject.GetComponent<MenuListElementPlayer>().ColorIndex + " / " + Tfrm_Parent.GetChild(1).gameObject.GetComponent<MenuListElementPlayer>().ColorIndex);
+                }
+                else
+                {
+Debug.Log("F: " + Tfrm_Parent.GetChild(0).gameObject.GetComponent<MenuListElementPlayer>().ColorIndex + " / -1");
+                }
             }
         #endregion Override Methods
     #endregion Methods

@@ -90,10 +90,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 78e565a127009e3499cf96fd72635ae0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BaseMenuInputField
+  Type: 1
   _backgroundColor: {r: 1, g: 1, b: 1, a: 1}
   _fontColor:
   - {r: 0.5, g: 0.5, b: 0.5, a: 1}
   - {r: 0, g: 0, b: 0, a: 1}
+  I_IT_Placeholder: {fileID: 0}
 --- !u!114 &2847552429105231104
 MonoBehaviour:
   m_ObjectHideFlags: 0
