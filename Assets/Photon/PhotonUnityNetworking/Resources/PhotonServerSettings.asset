@@ -11,9 +11,9 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 9f3758f8f58fdef43803eb9be1df0608, type: 3}
   m_Name: PhotonServerSettings
-  m_EditorClassIdentifier: PhotonUnityNetworking::Photon.Pun.ServerSettings
+  m_EditorClassIdentifier: 
   AppSettings:
-    AppIdRealtime: fa32514e-1dda-4995-ba13-5c22741e501e
+    AppIdRealtime: 
     AppIdFusion: 
     AppIdChat: 
     AppIdVoice: 
@@ -32,68 +32,54 @@ MonoBehaviour:
   DevRegion: 
   PunLogging: 0
   EnableSupportLogger: 0
-  RunInBackground: 0
+  RunInBackground: 1
   StartInOfflineMode: 0
   RpcList:
+  - CantHearYou
+  - ChangeColour
+  - HeresWhy
   - ClickRpc
   - DestroyRpc
-  - DestroySpaceship
-  - Fire
-  - RespawnSpaceship
   - RPC_AddCharacterToMaster
   - RPC_AddSelfToMaster
+  - RPC_AlertActionToMaster
+  - RPC_AlertShootToMaster
+  - RPC_AlertWinnerToAll
+  - RPC_CharacterColor
   - RPC_CharacterMaterial
   - RPC_ForceBulletUpdateToClients
   - RPC_ForceCharacterUpdateToClients
+  - RPC_ForceLocationStart
   - RPC_ForceMapUpdateToClients
+  - RPC_ForceMirrorSpawnToClients
   - RPC_ForceUpdateListToClients
   - RPC_ForceUpdateListToEveryone
   - RPC_ForceUpdateVigilantNumber
+  - RPC_InformClimateCompletion
   - RPC_MasterWaitCompleted
-  - RPC_NotifyDeathToMaster
-  - RPC_NotifyKillToMaster
-  - RPC_NotifyPingToMaster
-  - RPC_ReduceClientLoadCounter
-  - RPC_RemoveSelfFromMaster
-  - RPC_SendMessageToMaster
-  - RPC_SpawnCharacter
-  - RPC_AlertShootToMaster
-  - RPC_AlertWinnerToAll
-  - RPC_NotifyMovementUpdate
-  - RPC_NotifyDamageUpdate
-  - RPC_NotifyWindhornUpdate
-  - RPC_ForceLocationUpdate
-  - RPC_NotifyShootUpdate
-  - RPC_ForceShootEnd
-  - RPC_NotifyReloadUpdate
-  - RPC_ForceLocationStart
   - RPC_NotifyDamageEnd
+  - RPC_NotifyFullReloadStart
+  - RPC_NotifyHealEnd
+  - RPC_NotifyHealStart
   - RPC_NotifyMovementStart
   - RPC_NotifyReloadEnd
   - RPC_NotifyReloadStart
   - RPC_NotifyShootEnd
   - RPC_NotifyShootStart
   - RPC_NotifyStunEnd
+  - RPC_NotifyStunShowStart
   - RPC_NotifyStunStart
   - RPC_NotifyWindhornEnd
   - RPC_NotifyWindhornStart
-  - RPC_NotifyStunShowStart
-  - RPC_NotifyHealEnd
-  - RPC_NotifyHealStart
-  - RPC_NotifyFullReloadStart
-  - RPC_ForceMirrorSpawnToClients
+  - RPC_ReduceClientLoadCounter
+  - RPC_RemoveSelfFromMaster
   - RPC_RequestDestroy
-  - RPC_AlertActionToMaster
+  - RPC_SendMessageToMaster
+  - RPC_SetAllColors
+  - RPC_SpawnCharacter
   - RPC_SynchronizeSwitch
   - RPC_SynchronizeTimer
-  - RPC_CharacterColor
-  - RPC_InformClimateCompletion
-  - RPC_SetAllColors
-  - RPC_RequestMasterColorUpdate
-  - RPC_RecieveEnemyColor
-  - RPC_RequestEnemyColor
-  - RPC_UpdateMasterColorUpdate
   - RPC_UpdateColorIndex
   DisableAutoOpenWizard: 1
-  ShowSettings: 1
+  ShowSettings: 0
   DevRegionSetOnce: 0

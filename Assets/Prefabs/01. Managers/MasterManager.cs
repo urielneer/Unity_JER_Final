@@ -143,6 +143,7 @@ public class MasterManager : BaseManager<MasterManager>
                         I_Ctm_CMgr_CharManager.OnStartUp();             // 08) Spawn Players                      //
                         MasterManager.Instance.GameManager.GameStart(); // 09) Game Manager Communication         // 
                         I_Ctm_BMgr_BulletManager.OnStartUp();           // 10) Setup Bullet Manager               //
+                        I_Ctm_BMgr_BulletManager.OnStartUp();           // 11) Setup Audio Manager               //
                 // Flag //
                     R_Bool_StartupCompleted = true;
             }
