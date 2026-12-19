@@ -31,6 +31,15 @@ public class BaseManager<GenericManager> : MonoBehaviourPunCallbacks where Gener
                         Destroy(gameObject);
                     }
             }
+            public override void OnEnable()
+            {
+                base.OnEnable();
+            }
+
+            public override void OnDisable()
+            {
+                base.OnDisable();
+            }
         #endregion Unity Methods
         #region    Singleton Methods
             public virtual GenericManager GetInstance()

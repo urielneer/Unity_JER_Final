@@ -13,10 +13,10 @@ MonoBehaviour:
   m_Name: PhotonServerSettings
   m_EditorClassIdentifier: 
   AppSettings:
-    AppIdRealtime: 
+    AppIdRealtime: 4ce7c472-44cd-49b0-9a3f-7c02313f452b
     AppIdFusion: 
     AppIdChat: 
-    AppIdVoice: 
+    AppIdVoice: f55835bf-2ca3-4e20-b9cc-db735b851dc0
     AppIdVideo: 
     AppVersion: 
     UseNameServer: 1
@@ -81,5 +81,5 @@ MonoBehaviour:
   - RPC_SynchronizeTimer
   - RPC_UpdateColorIndex
   DisableAutoOpenWizard: 1
-  ShowSettings: 0
+  ShowSettings: 1
   DevRegionSetOnce: 0
