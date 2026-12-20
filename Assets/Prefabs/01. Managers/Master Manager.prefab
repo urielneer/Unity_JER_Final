@@ -376,6 +376,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Audio Manager
       objectReference: {fileID: 0}
+    - target: {fileID: 8202608499950085668, guid: 637cb37aaedf98446986f189de7d809d, type: 3}
+      propertyPath: usePrimaryRecorder
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

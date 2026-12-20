@@ -46,7 +46,7 @@ public class MenuManager : BaseManager<CharacterManager>
                 { 02, ("Find Room"     , "Buscar Sala"       ) },
                 { 03, ("Create Room"   , "Crear Sala"        ) },
                 { 04, ("User Name:"    , "Nombre De Usuario:") },
-                { 05, ("User Name"     , "Nombre De Usuario ") },
+                { 05, ("Username"      , "Usuario "          ) },
                 { 06, ("Language:"     , "Lenguaje:"         ) },
                 { 07, ("Quit Game"     , "Salir Del Juego"   ) },
             // Find //

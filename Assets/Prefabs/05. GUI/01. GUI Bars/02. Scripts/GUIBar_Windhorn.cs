@@ -96,7 +96,7 @@ public class GUIBar_Windhorn : GUIBar
                     I_Anim_Bar = _animator;
                     I_Anim_Bar.SetBool("IsEnemyHiding", Bool_IsEnemyHiding);
                     I_Anim_Bar.SetBool("WasWindhornUsed", Bool_WasWindhornUsed);
-                    base.UpdateAnimator();  
+                    base.UpdateAnimator();
                     I_Anim_Bar.speed = LiveOpsManager.Instance.IO_LOCD_Config.AnimationSpeed[R_Int_MovementSpeedIndex];
                 }
             #endregion Animation

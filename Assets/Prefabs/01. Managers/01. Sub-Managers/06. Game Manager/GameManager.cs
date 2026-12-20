@@ -220,7 +220,6 @@ public class GameManager : BaseManager<GameManager>
                 {
                     // Variables //
                         MenuTypeHUD Ctm_MTH_Reference = (MasterManager.Instance.MenuManager.GetMenuReference("HUD")).gameObject.GetComponent<MenuTypeHUD>();
-                        MenuTypeScoreBoard Ctm_MTSB_Reference = (MasterManager.Instance.MenuManager.GetMenuReference("Scoreboard")).gameObject.GetComponent<MenuTypeScoreBoard>();
                         MenuTypeWaitingRoom Ctm_MTWR_Reference = (MasterManager.Instance.MenuManager.GetMenuReference("WaitingRoom")).gameObject.GetComponent<MenuTypeWaitingRoom>();
                     // Menu Manager Communication // 
                         Ctm_MTWR_Reference.LeftRoom(PhotonNetwork.LocalPlayer.NickName);
@@ -230,7 +229,6 @@ public class GameManager : BaseManager<GameManager>
                 {
                     // Variables //
                         MenuTypeHUD Ctm_MTH_Reference = (MasterManager.Instance.MenuManager.GetMenuReference("HUD")).gameObject.GetComponent<MenuTypeHUD>();
-                        MenuTypeScoreBoard Ctm_MTSB_Reference = (MasterManager.Instance.MenuManager.GetMenuReference("Scoreboard")).gameObject.GetComponent<MenuTypeScoreBoard>();
                         MenuTypeWaitingRoom Ctm_MTWR_Reference = (MasterManager.Instance.MenuManager.GetMenuReference("WaitingRoom")).gameObject.GetComponent<MenuTypeWaitingRoom>();
                     // Menu Manager Communication // 
                         Ctm_MTWR_Reference.JoinRoom();
@@ -242,7 +240,6 @@ public class GameManager : BaseManager<GameManager>
                         MasterManager.Instance.InputManager.OnStartUp();
                     // Variables //
                         MenuTypeHUD Ctm_MTH_Reference = (MasterManager.Instance.MenuManager.GetMenuReference("HUD")).gameObject.GetComponent<MenuTypeHUD>();
-                        MenuTypeScoreBoard Ctm_MTSB_Reference = (MasterManager.Instance.MenuManager.GetMenuReference("Scoreboard")).gameObject.GetComponent<MenuTypeScoreBoard>();
                     // Menu Manager Communication // 
                         Ctm_MTH_Reference.GameStart();
                         OnStartUp();
@@ -253,7 +250,6 @@ public class GameManager : BaseManager<GameManager>
                 {
                     // Variables //
                         MenuTypeHUD Ctm_MTH_Reference = (MasterManager.Instance.MenuManager.GetMenuReference("HUD")).gameObject.GetComponent<MenuTypeHUD>();
-                        MenuTypeScoreBoard Ctm_MTSB_Reference = (MasterManager.Instance.MenuManager.GetMenuReference("Scoreboard")).gameObject.GetComponent<MenuTypeScoreBoard>();
                     // Menu Manager Communication // 
                         Ctm_MTH_Reference.GameEnd();
                     MasterManager.Instance.InputManager.DisableInputPlayerActions();
