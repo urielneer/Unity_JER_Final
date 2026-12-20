@@ -19,9 +19,9 @@ using UnityEngine.SceneManagement;
         [SerializeField] private float _windhornRegen = 2.5f;
         [SerializeField] private float _windhornSpoil = 10f;
         [SerializeField] private float _WindhornDelay = 1.5f;
-        [SerializeField] private float[] _powerUpSpeedLimits = new float[] { 3f, 7f };
-        [SerializeField] private float[] _powerUpLifeLimits = new float[] { 8f, 15f };
-        [SerializeField] private float[] _animationSpeed = new float[] { 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, };
+        [SerializeField] private float[] _powerUpSpeedLimits = new float[] { 3f, 7f, 1f, 1f, 1f, 1f };
+        [SerializeField] private float[] _powerUpLifeLimits = new float[] { 8f, 15f, 1f, 1f, 1f, 1f };
+        [SerializeField] private float[] _animationSpeed = new float[] { 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f };
             // 00: Idle | 01: Hide | 02: Damaged | 03: Stunned | 04: Shooting | 05: Reloading | 06: Windhorning | 07: Healing | 08: FullReloading //
             // 09: Climate | 10: Haystack //
             // 11: PowerUp //

@@ -42,8 +42,7 @@ public class AudioManager : BaseManager<AudioManager>
             {
                 if (SceneManager.GetActiveScene().buildIndex == 1)
                 {
-                    SetVoiceState(true);
-                
+                    SetVoiceState(true);                
                 }
             }
         #endregion Unity Methods

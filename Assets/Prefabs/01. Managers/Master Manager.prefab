@@ -133,6 +133,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 106ea6bc738210f44bd1f4d4a8b98890, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
+  Prefab: {fileID: -4693454781050029461}
   _mapManager: {fileID: 7108787508077280309}
   _charManager: {fileID: 8666090347771659500}
   _gameManager: {fileID: 2891164698446936021}
@@ -762,6 +763,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8966181620559785688, guid: b230c32d14c6f2448a4a474fe418eb1b, type: 3}
+      propertyPath: _image
+      value: 
+      objectReference: {fileID: 8376835402275303686}
+    - target: {fileID: 8966181620559785688, guid: b230c32d14c6f2448a4a474fe418eb1b, type: 3}
+      propertyPath: _timerText
+      value: 
+      objectReference: {fileID: 643724805147760386}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -3449,6 +3458,17 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 6860888922080855603, guid: 17accd5d5f098a74d86a721d10024cc9, type: 3}
   m_PrefabInstance: {fileID: 6584163488617939563}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &643724805147760386 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6030704190259189097, guid: 17accd5d5f098a74d86a721d10024cc9, type: 3}
+  m_PrefabInstance: {fileID: 6584163488617939563}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
 --- !u!224 &1453465519231136435 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 5725230707289600216, guid: 17accd5d5f098a74d86a721d10024cc9, type: 3}
@@ -3540,3 +3560,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2b63a0304369e434b81ac05682e1cb8a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
+--- !u!114 &8376835402275303686 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3395673044195373933, guid: 17accd5d5f098a74d86a721d10024cc9, type: 3}
+  m_PrefabInstance: {fileID: 6584163488617939563}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image

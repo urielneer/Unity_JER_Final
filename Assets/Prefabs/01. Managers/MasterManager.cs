@@ -9,6 +9,7 @@ using UnityEngine.SceneManagement;
 public class MasterManager : BaseManager<MasterManager>
 {
     #region    Variables
+        [SerializeField] private MasterManager Prefab;
         #region    Sub-Managers
             // MAP //
                 [SerializeField] private MapManager _mapManager;
@@ -98,7 +99,7 @@ public class MasterManager : BaseManager<MasterManager>
             }
             private void Start()
             {
-                //OnStartUp();
+                OnStartUp();
             }
             private void Update()
             {
@@ -114,7 +115,6 @@ public class MasterManager : BaseManager<MasterManager>
             private async void OnSceneLoaded(Scene Scn_Scene, LoadSceneMode LSM_Mode)
             #pragma warning restore CS1998
             {
-                // Start //
                     OnStartUp();
             }
         #endregion Scene Subscription Methods

@@ -24,9 +24,7 @@ public class GameManager : BaseManager<GameManager>
             [SerializeField] private float _respawnCooldown;
             float IO_Flt_RespawnCooldown;
             public float RespawnCooldown => IO_Flt_RespawnCooldown;
-        #region    Dummy[Header("UI Settings")]
-            [SerializeField] private TextMeshProUGUI _timerText;
-            [SerializeField] private Image _image;
+        #region    Dummy
 
             [Header("Timer State")]
                 [SerializeField] private float _elapsedTime = 0f;
@@ -79,7 +77,6 @@ public class GameManager : BaseManager<GameManager>
                             MasterManager.Instance.InputManager.DisableInputPlayerActions();
                         break;
                         case 1: // Level //   
-                            TimerUpdate();
                         break;
                     }
             }
@@ -90,131 +87,6 @@ public class GameManager : BaseManager<GameManager>
                 IO_Flt_RelocationWait = Flt_RelocationWait;
                 IO_Flt_ShootoutWait = Flt_ShootoutWait;
             }
-            #region    Dummy
-                #region    Regular
-                    private void TimerUpdate()
-                    {
-                        // Accumulate frame delta time
-                        _elapsedTime += Time.deltaTime;
-
-                        // Convert to integer seconds
-                        int newSeconds = Mathf.FloorToInt(_elapsedTime);
-
-                        // Reset counter when reaching 100 seconds
-                        if (newSeconds >= 100)
-                        {
-                            _elapsedTime = 0f;
-                            newSeconds = 0;
-                        }
-
-                        // Only update logic and UI when a full second elapses
-                        if (newSeconds != _currentSeconds)
-                        {
-                            _currentSeconds = newSeconds;
-                            UpdateTimerLogic();
-                        }
-                    }
-                    int Int_LastCurrent = 0;
-                    private void UpdateTimerLogic()
-                    {
-                        // Format as 3 digits with leading zeros (e.g., 000, 003, 012)
-                        if (_timerText != null)
-                        {
-                            _timerText.text = _currentSeconds.ToString("D3");
-                        }
-
-                        // Bool is true when seconds is a non-zero multiple of 3 (or include 0 depending on logic)
-                        O_Bool_CanShoot = (_currentSeconds % 3 == 0);
-                        if (_currentSeconds % 3 == 0)
-                            { Int_LastCurrent = _currentSeconds; }
-                        if (_currentSeconds == Int_LastCurrent + 1)
-                            { CompareTimeframes(); }
-                        if (_currentSeconds == Int_LastCurrent + 2)
-                            { /* */ }     
-                    }
-                    string Time_KEY = "Time_KEY";
-                    string Ticks_KEY = "Ticks_KEY";
-                    string UserID_KEY = "UserID_KEY";
-                    Hashtable[] Shots = {new Hashtable(), new Hashtable()}; // Master / Client //
-                    private void CompareTimeframes()
-                    { 
-                        if (PhotonNetwork.IsMasterClient)
-                        {
-                            GetComponent<PhotonView>().RPC(nameof(RPC_AlertWinnerToAll),RpcTarget.All, 
-                                                                                                        ((Shots[0].Count == 0) && (Shots[1].Count == 0)) ? 
-                                                                                                            0 :                 // TIE //
-                                                                                                            ((Shots[0].Count != 0) && (Shots[1].Count == 0)) ?
-                                                                                                                1 :             // MASTER //
-                                                                                                                ((Shots[0].Count == 0) && (Shots[1].Count != 0)) ?
-                                                                                                                    2 :         // CLIENT //
-                                                                                                                    ((double)Shots[0][Time_KEY] == (double)Shots[1][Time_KEY]) ?
-                                                                                                                        0 :     // TIE //
-                                                                                                                        ((double)Shots[0][Time_KEY] < (double)Shots[1][Time_KEY]) ?
-                                                                                                                            1 : // MASTER //
-                                                                                                                            2   // CLIENT //
-                                                                                                     );
-                        }
-                    }
-                    public void ShootDummy()
-                    {
-                        if (O_Bool_CanShoot)
-                        {
-                            Hashtable Hsh_Keys = new Hashtable
-                            {
-                                { UserID_KEY, PhotonNetwork.LocalPlayer.ActorNumber },
-                                { Time_KEY  , (double) PhotonNetwork.Time                  },
-                                { Ticks_KEY , (long) DateTime.UtcNow.Ticks                 }
-                            }; 
-                            GetComponent<PhotonView>().RPC(nameof(RPC_AlertShootToMaster),RpcTarget.MasterClient, Hsh_Keys);
-                            _image.color = Color.blue;
-                        }
-                    }
-    
-                    private System.Collections.IEnumerator StartShootout()
-                    {
-                        yield return new WaitForSeconds(1f);
-//                            CompareTimeframes();
-//                        yield return new WaitForSeconds(1f);
-//                            _image.color = Color.yellow;     
-                    }
-                #endregion Regular
-                #region    RPC
-                    [PunRPC]
-                    private void RPC_AlertShootToMaster(Hashtable Hsh_Input)
-                    {
-//                        int Int_ID = (int) Hsh_Input[UserID_KEY];
-//                        if (Int_ID == PhotonNetwork.LocalPlayer.ActorNumber) // MASTER //
-//                        { if (Shots[0].Count == 0) Shots[0] = Hsh_Input; }
-//                        else                                                 // CLIENT //
-//                        { if (Shots[1].Count == 0) Shots[1] = Hsh_Input; }                            
-                    }
-                    [PunRPC]
-                    private void RPC_AlertWinnerToAll(int Int_ID)
-                    {
-//                        O_Bool_CanShoot = false;
-//                        if (PhotonNetwork.IsMasterClient)
-//                            Shots = new Hashtable[]{new Hashtable(), new Hashtable()};
-//                        switch (Int_ID)
-//                        {
-//                            case 0:
-//                                _image.color = Color.white;  
-//                            return;
-//                            case 1:
-//                                if (PhotonNetwork.IsMasterClient)
-//                                    _image.color = Color.green;      
-//                                else
-//                                    _image.color = Color.red;      
-//                            return;
-//                            case 2:
-//                                if (!PhotonNetwork.IsMasterClient)
-//                                    _image.color = Color.green;      
-//                                else
-//                                    _image.color = Color.red; 
-//                            return;
-//                        }
-                    }
-                #endregion RPC
-            #endregion Dummy
             #region    Networking
                 public void LeftRoom()
                 {

@@ -1,9 +1,9 @@
 using UnityEngine;
 using System.Collections.Generic;
-using static CustomExtension.ArrayExtensions;
 using Photon.Pun;
 using Photon.Realtime;
-using System.Linq;
+using UnityEngine.SceneManagement;
+using System.Collections;
 
 #region    ...
 #endregion ...
@@ -12,7 +12,8 @@ public class NetworkManager : BaseManager<NetworkManager>
 {
     #region    Variables
         #region    Menu
-            
+            private bool Bool_IsReconnecting = false;
+            private bool Bool_IntentionalLeave = false;
         #endregion Menu
         #region    Manager-To-Manager Data
             private bool O_Bool_IsStatusOn = false;
@@ -68,13 +69,21 @@ public class NetworkManager : BaseManager<NetworkManager>
             #region    Find Room
                 public override void OnJoinedRoom()
                 {
-                    // Menu Manager Communication //
-                        // Variables //
-                            MenuTypeWaitingRoom Ctm_MTWR_Reference = (MasterManager.Instance.MenuManager.GetMenuReference("WaitingRoom")).gameObject.GetComponent<MenuTypeWaitingRoom>();
-                        // Update Room Name //
-                            Ctm_MTWR_Reference.SetUpRoom();
-                            Ctm_MTWR_Reference.JoinRoom();
-                    Debug.Log("[Network Manager] Status: 'Joined room'");
+                    if (!Bool_IsReconnecting)
+                    {
+                        // Menu Manager Communication //
+                            // Variables //
+                                MenuTypeWaitingRoom Ctm_MTWR_Reference = (MasterManager.Instance.MenuManager.GetMenuReference("WaitingRoom")).gameObject.GetComponent<MenuTypeWaitingRoom>();
+                            // Update Room Name //
+                                Ctm_MTWR_Reference.SetUpRoom();
+                                Ctm_MTWR_Reference.JoinRoom();
+                        Debug.Log("[Network Manager] Status: 'Joined room'");
+                    }
+                    else
+                    {
+                        Debug.Log("[Network Manager] Status: 'Rejoined room'");
+                    }
+                    Bool_IsReconnecting = false;
                 }
                 public override void OnRoomListUpdate(List<RoomInfo> Lst_PUNRI_RoomList)
                 { 
@@ -127,10 +136,17 @@ public class NetworkManager : BaseManager<NetworkManager>
                 }
                 public override void OnLeftRoom() // CURRENT PLAYER LEAVES THE ROOM //
                 {
-                    Debug.Log("[Network Manager] Status: 'Left Room'");
-                    // Volver al menu principal //
+                    if (Bool_IntentionalLeave)
+                    {
+                        Bool_IntentionalLeave = false;
+                        SceneManager.LoadScene(0);
+                    }
+                    else
+                    {
                         MasterManager.Instance.GameManager.ShowCursor();
                         ReturnToTitle();
+                    }
+                    Debug.Log("[Network Manager] Status: 'Left Room'");
                 }
             #endregion Waiting Room
             #region    Error Room
@@ -142,8 +158,72 @@ public class NetworkManager : BaseManager<NetworkManager>
                     Debug.Log("[Network Manager] Status: 'ERROR FOUND!: "+Str_Message+"'");
                 }
             #endregion Error Room
+            #region    Disconnectiong
+                // Try Seamless Recconect //
+                    public override void OnDisconnected(DisconnectCause DC_Cause)
+                    {
+Debug.Log("A: "+ Bool_IntentionalLeave +" || "+ (DC_Cause == DisconnectCause.DisconnectByClientLogic) +" || "+ (DC_Cause == DisconnectCause.None));
+                        if (Bool_IntentionalLeave ||
+                            DC_Cause == DisconnectCause.DisconnectByClientLogic ||
+                            DC_Cause == DisconnectCause.None)
+                        {
+Debug.Log("B");
+                            SceneManager.LoadScene(0);
+                            return;
+                        }
+                        
+Debug.Log("C: "+ !Bool_IsReconnecting);
+                        if (!Bool_IsReconnecting)
+                        {
+Debug.Log("D");
+                            StartCoroutine(AttemptSeamlessReconnect());
+                        }
+                    }
+                private IEnumerator AttemptSeamlessReconnect()
+                {
+                    Bool_IsReconnecting = true;
+                    float Flt_Timer = 0f;
+
+                    while (Flt_Timer < 15)
+                    {
+                        // Reconnects to Master Server AND rejoins the same room using cached PlayerTtl slot
+                        if (PhotonNetwork.ReconnectAndRejoin())
+                        {
+                            Debug.Log("[Reconnect] ReconnectAndRejoin succeeded.");
+                            Bool_IsReconnecting = false;
+                            yield break;
+                        }
+
+                        Flt_Timer += 2f;
+                        yield return new WaitForSeconds(2f);
+                    }
+
+                    // Timed out -> Give up and return local player to Scene 0
+                    Debug.LogWarning("[Reconnect] Failed to reconnect within timeout. Returning to Scene 0.");
+                    Bool_IsReconnecting = false;
+                    SceneManager.LoadScene(0);
+                }
+            #endregion Disconnectiong
         #endregion PUN Methods
         #region    Custom Methods
+            private void EndSessionAndKickToMenu()
+            {
+                Bool_IntentionalLeave = true;
+
+                if (PhotonNetwork.InRoom)
+                    PhotonNetwork.LeaveRoom();
+
+                SceneManager.LoadScene(0);
+            }
+            public void LeaveSessionToMenu()
+            {
+                Bool_IntentionalLeave = true;
+
+                if (PhotonNetwork.InRoom)
+                    PhotonNetwork.LeaveRoom();
+
+                PhotonNetwork.LoadLevel(0);
+            }
             public void StartGame()
             {
                 // PUN //
@@ -204,11 +284,12 @@ public class NetworkManager : BaseManager<NetworkManager>
                     Ctm_MTCR_Reference.UpdateRoomData();
                     RoomOptions PUNRO_Settings = new RoomOptions
                     {
-                        MaxPlayers = Ctm_MTCR_Reference.RoomSize,
+                        MaxPlayers = 2,
                         IsVisible = true,
                         IsOpen = true,
-                        EmptyRoomTtl = 0,
-                        CleanupCacheOnLeave = true
+                        CleanupCacheOnLeave = true,
+                        PlayerTtl = 15000,   // 15 seconds to reconnect before Photon drops them permanently
+                        EmptyRoomTtl = 5000  // Keeps room alive briefly if both drop simultaneously
                     };
                 // Error Exit //
                     if (string.IsNullOrEmpty(Ctm_MTCR_Reference.RoomName))

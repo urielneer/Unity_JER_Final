@@ -48,7 +48,6 @@ public class MenuListElementPlayer : BaseMenuListElement
                     if (CharacterManager.Instance != null)
                     {
                         CharacterManager.Instance.ColorUpdate(-1);
-Debug.Log(transform.GetSiblingIndex());
                     Int_ColorIndex = transform.parent.GetComponent<MenuListContainerPlayer>().ColorIndexes[0];
                         //StartChangeColor();
                     }
@@ -124,35 +123,18 @@ Debug.Log(transform.GetSiblingIndex());
                 // Indexes //
                     if (CharacterManager.Instance != null)
                     {
-    Debug.Log("A: "+ Int_A1_Indexes[0]);
                         // Next //
-    Debug.Log("1)"+(Int_A1_Indexes[0] + 1)+" == "+(Int_A1_Indexes[1]));
                             if (Int_A1_Indexes[0] + 1 == Int_A1_Indexes[1])
-    {
-    Debug.Log("   B: "+ (Int_A1_Indexes[0] + 2));
                                 Int_A1_Indexes[0] += 2;
-    }
                             else
-    {
-    Debug.Log(   "C: "+ (Int_A1_Indexes[0] + 1));
                                 Int_A1_Indexes[0] += 1;
-    }
+
                         // Out Of Bounds //
-    Debug.Log("2)" + (Int_A1_Indexes[0] + 1)+" >= "+(CharacterManager.Instance.Colors.Length));
                             if (Int_A1_Indexes[0] + 1 >= CharacterManager.Instance.Colors.Length)
-    { 
-    Debug.Log("   2.1) 0 >= "+(Int_A1_Indexes[1]));
                                 if (0 >= Int_A1_Indexes[1])
-    {
-    Debug.Log("      D: "+ 0);
                                     Int_A1_Indexes[0] = 0;
-    }
                                 else
-    {
-    Debug.Log("      E: "+ 1);
                                     Int_A1_Indexes[0] = 1;
-    }      
-    }
                         transform.parent.transform.GetChild((PhotonNetwork.IsMasterClient) ? 0 : 1).gameObject.GetComponent<MenuListElementPlayer>().UpdateColorIndex(Int_A1_Indexes[0]);
                         transform.parent.GetComponent<MenuListContainerPlayer>().UpdateColorIndex(new int[] { transform.GetSiblingIndex(), Int_A1_Indexes[0] });
                         CharacterManager.Instance.ColorUpdate(Int_A1_Indexes[0]);

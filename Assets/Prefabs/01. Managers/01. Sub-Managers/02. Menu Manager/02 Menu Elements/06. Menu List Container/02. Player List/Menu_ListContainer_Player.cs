@@ -79,12 +79,6 @@ public class MenuListContainerPlayer : BaseMenuListContainer
                     Tfrm_Parent.GetChild(1).gameObject.GetComponent<MenuListElementPlayer>().Button.image.color = (Tfrm_Parent.GetChild(1).gameObject.GetComponent<MenuListElementPlayer>().ColorIndex != -1) ?
                                                                                                                     (CharacterManager.Instance.Colors[Tfrm_Parent.GetChild(1).gameObject.GetComponent<MenuListElementPlayer>().ColorIndex]) :
                                                                                                                     Color.black;
-            
-Debug.Log("F: " + Tfrm_Parent.GetChild(0).gameObject.GetComponent<MenuListElementPlayer>().ColorIndex + " / " + Tfrm_Parent.GetChild(1).gameObject.GetComponent<MenuListElementPlayer>().ColorIndex);
-                }
-                else
-                {
-Debug.Log("F: " + Tfrm_Parent.GetChild(0).gameObject.GetComponent<MenuListElementPlayer>().ColorIndex + " / -1");
                 }
             }
         #endregion Override Methods
