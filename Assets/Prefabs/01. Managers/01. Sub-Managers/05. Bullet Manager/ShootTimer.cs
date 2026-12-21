@@ -28,8 +28,6 @@ public class ShootTimer : MonoBehaviour
                 [SerializeField] private Sprite[] _backgrounds;
                 private Sprite[] I_SpriteA1_Backgrounds;
                 private double Dbl_PhaseEndServerTime;
-                string UserID_KEY = "UserID_KEY";
-                Hashtable[] HshA1_Action = {new Hashtable(), new Hashtable()}; // Master / Client //
         #endregion Menu
         #region    Manager-To-Manager Data
         #endregion Manager-To-Manager Data

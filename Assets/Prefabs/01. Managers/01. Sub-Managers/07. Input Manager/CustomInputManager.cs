@@ -203,10 +203,14 @@ public class CustomInputManager : BaseManager<CharacterManager>
                         }
                         public void OnDebugKeyPressed(InputAction.CallbackContext IACbC_Context)
                         {
-                            // Is In Proper Scene? //
-                                if (SceneManager.GetActiveScene().buildIndex != 1) return;
                             // Action //
-//-//                               MasterManager.Instance.CharacterManager.DamageCharacter(MasterManager.Instance.CharacterManager.OwnPlayer.ID, 200f);
+                                #if UNITY_EDITOR
+                                    if (!MasterManager.Instance.NetworkManager.LagTester.Enabled)
+                                        MasterManager.Instance.NetworkManager.LagTester.EnableLagSimulation(MasterManager.Instance.NetworkManager.LagTester.LagMs, MasterManager.Instance.NetworkManager.LagTester.JitterMs, MasterManager.Instance.NetworkManager.LagTester.LossPercent);
+                                    else
+                                        MasterManager.Instance.NetworkManager.LagTester.DisableLagSimulation();
+                                    Debug.Log("[Debug] Lag Tester Status: "+MasterManager.Instance.NetworkManager.LagTester.Enabled);
+                                #endif
                         }   
                     // Cancelled //
                         public void OnMoveKeyCancelled(InputAction.CallbackContext IACbC_Context) 

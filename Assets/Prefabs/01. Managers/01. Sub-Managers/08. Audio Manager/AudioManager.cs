@@ -63,6 +63,8 @@ public class AudioManager : BaseManager<AudioManager>
                     base.OnUpdate(Flt_DT);
                 // Variables //
             }
+        #endregion Override Methods
+        #region    Custom Methods
             public void SetVoiceState(bool Bool_Enabled)
             {
                 bool Bool_HasMic = Microphone.devices.Length > 0;
@@ -92,8 +94,6 @@ public class AudioManager : BaseManager<AudioManager>
                     }
                 }
             }
-        #endregion Override Methods
-        #region    Custom Methods
         #endregion Custom Methods
     #endregion Methods
 }

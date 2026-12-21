@@ -4,6 +4,7 @@ using Photon.Pun;
 using Photon.Realtime;
 using UnityEngine.SceneManagement;
 using System.Collections;
+using Photon.Pun.UtilityScripts;
 
 #region    ...
 #endregion ...
@@ -12,6 +13,8 @@ public class NetworkManager : BaseManager<NetworkManager>
 {
     #region    Variables
         #region    Menu
+            [SerializeField] NetworkLagTester _lagTester;
+            public NetworkLagTester LagTester => _lagTester;
             private bool Bool_IsReconnecting = false;
             private bool Bool_IntentionalLeave = false;
         #endregion Menu
@@ -47,6 +50,10 @@ public class NetworkManager : BaseManager<NetworkManager>
                         PhotonNetwork.NetworkingClient.LoadBalancingPeer.DisconnectTimeout = 2000;
                         O_Bool_IsStatusOn = true;
                         Debug.Log("[Network Manager] Status: 'On'");
+                    // Lag Sumulator //
+                        var Var_LagGui = GetComponent<PhotonLagSimulationGui>();
+                        Var_LagGui.Peer = PhotonNetwork.NetworkingClient.LoadBalancingPeer;
+                        LagTester.OnStartUp();
                 }
             }
         #endregion Override Methods
