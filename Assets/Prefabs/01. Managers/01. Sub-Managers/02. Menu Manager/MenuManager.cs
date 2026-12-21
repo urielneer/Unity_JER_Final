@@ -34,8 +34,11 @@ public class MenuManager : BaseManager<MenuManager>
             private Sprite[] Spr_LanguageSprites;
             [SerializeField] private UnityEngine.UI.Image _languageImage;
             private UnityEngine.UI.Image I_Image_Cillinder;
-            [SerializeField] Transform _colorContaiiner;
-            Transform Tfrm_ColorContaiiner;
+            [SerializeField] Transform _colorContainer;
+            Transform Tfrm_ColorContainer;
+            [SerializeField] MenuInputFieldTextOnly _name;
+             MenuInputFieldTextOnly Ctm_BMIF_Name;
+             public MenuInputFieldTextOnly Name => Ctm_BMIF_Name;
     #endregion Menu
     #endregion Variables
     #region    Dictionaries
@@ -48,35 +51,34 @@ public class MenuManager : BaseManager<MenuManager>
                 { 02, ("Find Room"     , "Buscar Sala"       ) },
                 { 03, ("Create Room"   , "Crear Sala"        ) },
                 { 04, ("User Name:"    , "Nombre De Usuario:") },
-                { 05, ("Username"      , "Usuario "          ) },
-                { 06, ("Color:"        , "Color:"            ) },
-                { 07, ("Language:"     , "Lenguaje:"         ) },
-                { 08, ("Quit Game"     , "Salir Del Juego"   ) },
+                { 05, ("Color:"        , "Color:"            ) },
+                { 06, ("Language:"     , "Lenguaje:"         ) },
+                { 07, ("Quit Game"     , "Salir Del Juego"   ) },
             // Find //
-                { 09, ("Find Room"     , "Buscar Sala"       ) },
-                { 10, ("Return"        , "Volver"            ) },
+                { 08, ("Find Room"     , "Buscar Sala"       ) },
+                { 09, ("Return"        , "Volver"            ) },
             // Create //
-                { 11, ("Create Room"   , "Crear Sala"        ) },
-                { 12, ("Room Name:"    , "Nombre De La Sala:") },
-                { 13, ("Room Name"     , "Nombre De La Sala" ) },
-                { 14, ("Create"        , "Crear"             ) },
-                { 15, ("Return"        , "Volver"            ) },
+                { 10, ("Create Room"   , "Crear Sala"        ) },
+                { 11, ("Room Name:"    , "Nombre De La Sala:") },
+                { 12, ("Room Name"     , "Nombre De La Sala" ) },
+                { 13, ("Create"        , "Crear"             ) },
+                { 14, ("Return"        , "Volver"            ) },
             // Quit //
-                { 16, ("Exit Game"     , "Salir Del Juego"   ) },
-                { 17, ("Exit"          , "Salir"             ) },
-                { 18, ("Return"        , "Volver"            ) },
+                { 15, ("Exit Game"     , "Salir Del Juego"   ) },
+                { 16, ("Exit"          , "Salir"             ) },
+                { 17, ("Return"        , "Volver"            ) },
             // Waiting //
-                { 19, ("Waiting Room"  , "Sala De Espera"    ) },
-                { 20, ("Room: "        , "Sala: "            ) },
-                { 21, ("Leave Room"    , "Abandonar Sala"    ) },
-                { 22, ("Start"         , "Empezar"           ) },
+                { 18, ("Waiting Room"  , "Sala De Espera"    ) },
+                { 19, ("Room: "        , "Sala: "            ) },
+                { 20, ("Leave Room"    , "Abandonar Sala"    ) },
+                { 21, ("Start"         , "Empezar"           ) },
             // Pause //
-                { 23, ("Leave Game"    , "Abandonar Juego"   ) },
-                { 24, ("Return"        , "Volver"            ) },
-                { 25, ("Main Menu"     , "Menu Principal"    ) },
+                { 22, ("Leave Game"    , "Abandonar Juego"   ) },
+                { 23, ("Return"        , "Volver"            ) },
+                { 24, ("Main Menu"     , "Menu Principal"    ) },
             // HUD //
-                { 26, ("Pause\r\n(Esc)", "Pausar\r\n(Esc)"   ) },
-                { 27, ("Shoot = Left Mouse Button\r\nAir Horn = Middle Mouse Button\r\nReload = Right Mouse Button", "Disparar = Botón izquierdo (Mouse)\r\nBocina = Botón Medio (Mouse)\r\nRecargar = Botón derecho (Mouse)") }
+                { 25, ("Pause\r\n(Esc)", "Pausar\r\n(Esc)"   ) },
+                { 26, ("Shoot = Left Mouse Button\r\nAir Horn = Middle Mouse Button\r\nReload = Right Mouse Button", "Disparar = Botón izquierdo (Mouse)\r\nBocina = Botón Medio (Mouse)\r\nRecargar = Botón derecho (Mouse)") }
         };
     #endregion Dictionaries
     #region    Methods
@@ -92,7 +94,8 @@ public class MenuManager : BaseManager<MenuManager>
                     Spr_LanguageSprites = _languageSprites;                    
                     I_Image_Cillinder = _languageImage;
                     
-                    Tfrm_ColorContaiiner = _colorContaiiner;
+                    Tfrm_ColorContainer = _colorContainer;
+                    Ctm_BMIF_Name = _name;
             }
 
         #endregion Unity Methods
@@ -110,8 +113,10 @@ public class MenuManager : BaseManager<MenuManager>
                     {
                         case 0:
                             SetLocalization(Int_LanguajeIndex);
-                            foreach (Transform Tfrm_Button in Tfrm_ColorContaiiner)
+                            foreach (Transform Tfrm_Button in Tfrm_ColorContainer)
                                 Tfrm_Button.GetComponent<MenuButtonColor>().OnStartUp();
+                            Ctm_BMIF_Name.Overwrite(CharacterManager.Instance.Name);
+                            Tfrm_ColorContainer.GetChild(CharacterManager.Instance.ColorIndex).GetComponent<MenuButtonColor>().ApplyStatus(true);
                         break;
                         case 2: // Level //
                             // Transfer Map Bounds //
@@ -196,6 +201,8 @@ public class MenuManager : BaseManager<MenuManager>
                 }
                 Ctm_MEmt_Menu.Open();
                 O_Ctm_Memt_Current = Ctm_MEmt_Menu;
+                if ((O_Ctm_Memt_Current.MenuName == "FindRoomMenu") || (O_Ctm_Memt_Current.MenuName == "CreateRoomMenu"))
+                    EncryptedSaveSystem.Save(new PlayerSessionData { Name = CharacterManager.Instance.Name, Color = CharacterManager.Instance.ColorIndex });
             }
             public void CloseMenu(BaseMenuType Ctm_MEmt_Menu)
             {

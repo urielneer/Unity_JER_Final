@@ -109,7 +109,6 @@ MonoBehaviour:
   - {fileID: 2922097685822283252}
   - {fileID: 3498604796375876772}
   - {fileID: 1722614302049930827}
-  - {fileID: 8663153388584789003}
   - {fileID: 5253970354547905263}
   - {fileID: 7943589473321867195}
   - {fileID: 8321522902018152304}
@@ -136,7 +135,8 @@ MonoBehaviour:
   - {fileID: -6127338587947123005, guid: 34af5e27e9fc2ce4ca33740b906ade2d, type: 3}
   - {fileID: -8364710253545011434, guid: 5e6a3eb06e4c6924b81252c076eca704, type: 3}
   _languageImage: {fileID: 1620102716540984963}
-  _colorContaiiner: {fileID: 5572883653086744347}
+  _colorContainer: {fileID: 5572883653086744347}
+  _name: {fileID: 8663153388584789003}
 --- !u!223 &623317747908515428
 Canvas:
   m_ObjectHideFlags: 0

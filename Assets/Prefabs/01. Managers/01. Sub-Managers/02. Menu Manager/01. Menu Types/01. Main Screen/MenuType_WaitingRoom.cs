@@ -55,7 +55,7 @@ public class MenuTypeWaitingRoom : BaseMenuType
                 {
                     // Variables //
                         MenuTypeWaitingRoom Ctm_MTWR_Reference = (MasterManager.Instance.MenuManager.GetMenuReference("WaitingRoom")).gameObject.GetComponent<MenuTypeWaitingRoom>();
-                        string Str_Temp = MasterManager.Instance.MenuManager.GetLocalizationText(20)+"\"" +PUNPl_Room.Name+"\"\n("+(R_Str_A1_PlayerNames.Length).ToString("D2")+"/"+(PUNPl_Room.MaxPlayers).ToString("D2")+")";
+                        string Str_Temp = MasterManager.Instance.MenuManager.GetLocalizationText(19)+"\"" +PUNPl_Room.Name+"\"\n("+(R_Str_A1_PlayerNames.Length).ToString("D2")+"/"+(PUNPl_Room.MaxPlayers).ToString("D2")+")";
                     // Overwrite // 
                         Ctm_BML_Name.Overwrite(Str_Temp);
                     // Change to Waitimg //

@@ -33,12 +33,12 @@ public class CharacterManager : BaseManager<CharacterManager>
             public float[] AnimationSpeed => IO_FltA1_AnimationSpeed;
         [Space(10)]
         [Header(" Manager Settings")]
-            string I_Str_Name = "TEST";
-            public string Str_Name => I_Str_Name;
+            string I_Str_Name;
+            public string Name => I_Str_Name;
             [SerializeField] Color[] _colors = {Color.red, Color.blue};
             Color[] I_ClrA1_Colors;
             public Color[] Colors => I_ClrA1_Colors;
-            int R_Int_ColorIndex = -1;
+            int R_Int_ColorIndex;
             public int ColorIndex => R_Int_ColorIndex;
             [SerializeField] private float _shootCooldown;
             float IO_Flt_ShootCooldown;

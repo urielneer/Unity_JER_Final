@@ -1,18 +1,21 @@
+using ExitGames.Client.Photon;
+using Photon.Pun;
+using System;
+using System.IO;
+using System.Security.Cryptography;
+using System.Text;
+using System.Threading.Tasks;
 using Unity.VisualScripting;
 using UnityEngine;
-using System.Threading.Tasks;
 using UnityEngine.SceneManagement;
-using System.IO;
-using ExitGames.Client.Photon;
-using System;
+
+
+
 
 #region    ...
 #endregion ...
-
-
-
 #region    Custom Package Transmission
-    #region    Custom Package
+#region    Custom Package
         [Serializable]
         public class MatchPacket
         {
@@ -55,6 +58,89 @@ using System;
         }
     #endregion Serialization
 #endregion Custom Package Transmission
+#region    Custom Package Storage
+    #region    Custom Package
+        [Serializable]
+        public class PlayerSessionData
+        {
+            public string Name = "Guest";
+            public int Color = 0;
+        }
+    #endregion Custom Package
+    #region    Serialization
+        public class EncryptedSaveSystem
+        {
+            // 32 bytes = 256-bit AES key (keep consistent or derive per device/build) //
+            private static readonly byte[] Key = Encoding.UTF8.GetBytes("YOUR_32_BYTE_SECRET_KEY_12345678");
+            private const int IvLength = 16; // AES block size is 128 bits (16 bytes)
+
+            private static string GetPath(string fileName) =>
+                Path.Combine(Application.persistentDataPath, fileName);
+
+            public static void Save<T>(T T_Data, string Str_FileName = "save.dat")
+            {
+                string Str_Json = JsonUtility.ToJson(T_Data);
+                byte[] By_A1_PlainBytes = Encoding.UTF8.GetBytes(Str_Json);
+
+                using Aes Aes_Created = Aes.Create();
+                Aes_Created.Key = Key;
+                Aes_Created.GenerateIV(); // Fresh random IV on every save
+
+                using MemoryStream MS_Stream = new MemoryStream();
+                // Prepend the 16-byte IV to the file so Load() can read it back
+                MS_Stream.Write(Aes_Created.IV, 0, Aes_Created.IV.Length);
+
+                using (CryptoStream CS_Stream = new CryptoStream(MS_Stream, Aes_Created.CreateEncryptor(), CryptoStreamMode.Write))
+                {
+                    CS_Stream.Write(By_A1_PlainBytes, 0, By_A1_PlainBytes.Length);
+                    CS_Stream.FlushFinalBlock();
+                }
+
+                File.WriteAllBytes(GetPath(Str_FileName), MS_Stream.ToArray());
+                Debug.Log("[SaveSystem] Saved");
+            }
+
+            public static T Load<T>(string Str_FileName = "save.dat") where T : new()
+            {
+                string Str_Path = GetPath(Str_FileName);
+        
+                if (!File.Exists(Str_Path))
+                {
+                    T T_DefaultData = new T();
+                    Save(T_DefaultData, Str_FileName);
+                    return T_DefaultData;
+                }
+
+                try
+                {
+                    byte[] By_A1_FullData = File.ReadAllBytes(Str_Path);
+                    if (By_A1_FullData.Length <= IvLength) return new T();
+
+                    byte[] By_A1_IV = new byte[IvLength];
+                    Buffer.BlockCopy(By_A1_FullData, 0, By_A1_IV, 0, IvLength);
+
+                    using Aes Aes_Created = Aes.Create();
+                    Aes_Created.Key = Key;
+                    Aes_Created.IV = By_A1_IV;
+
+                    using MemoryStream MS_Stream = new MemoryStream(By_A1_FullData, IvLength, By_A1_FullData.Length - IvLength);
+                    using CryptoStream CS_Stream = new CryptoStream(MS_Stream, Aes_Created.CreateDecryptor(), CryptoStreamMode.Read);
+                    using StreamReader SR_Reader = new StreamReader(CS_Stream, Encoding.UTF8);
+
+                    string Str_Json = SR_Reader.ReadToEnd();
+                    return JsonUtility.FromJson<T>(Str_Json);
+                }
+                catch (Exception EX_Message)
+                {
+                    Debug.LogWarning($"[SaveSystem] Decryption failed or file corrupted: {EX_Message.Message}");
+                    T T_DefaultData = new T();
+                    Save(T_DefaultData, Str_FileName);
+                    return T_DefaultData;
+                }
+            }
+        }
+    #endregion Serialization
+#endregion Custom Package Storage
 public class MasterManager : BaseManager<MasterManager>
 {
     #region    Variables
@@ -144,8 +230,8 @@ public class MasterManager : BaseManager<MasterManager>
                     I_Ctm_NMgr_NetworkManager  = _networkManager;
                     I_Ctm_IMgr_InputManager    = _inputManager;
                     I_Ctm_AMgr_AudioManager    = _audioManager;
-                    I_Ctm_LOMgr_LiveOpsManager = _liveOpsManager;
-            }
+                    I_Ctm_LOMgr_LiveOpsManager = _liveOpsManager; 
+                }
             private void Start()
             {
                 OnStartUp();
@@ -177,6 +263,9 @@ public class MasterManager : BaseManager<MasterManager>
                     R_Bool_StartupAwait = new TaskCompletionSource<bool>(); 
                 // Resume Base //
                     base.OnStartUp();
+                    PlayerSessionData PSD_Loaded = EncryptedSaveSystem.Load<PlayerSessionData>();
+                    I_Ctm_CMgr_CharManager.NameUpdate(PSD_Loaded.Name);
+                    I_Ctm_CMgr_CharManager.ColorUpdate(PSD_Loaded.Color);
                 // Start Up Sub-Managers //
                     // Start //
                         I_Ctm_LOMgr_LiveOpsManager.OnStartUp();         // 01) Import Live Ops Values?            //
@@ -244,10 +333,6 @@ public class MasterManager : BaseManager<MasterManager>
                     return null;
                 }
             #endregion Manager
-            #region    Custom Package Transmission
-                #region    Custom Package
-                #endregion Custom Package
-            #endregion Custom Package Transmission
         #endregion Custom Methods
     #endregion Methods
 }
