@@ -2,10 +2,59 @@ using Unity.VisualScripting;
 using UnityEngine;
 using System.Threading.Tasks;
 using UnityEngine.SceneManagement;
+using System.IO;
+using ExitGames.Client.Photon;
+using System;
 
 #region    ...
 #endregion ...
 
+
+
+#region    Custom Package Transmission
+    #region    Custom Package
+        [Serializable]
+        public class MatchPacket
+        {
+            public int Color;
+        }
+    #endregion Custom Package
+    #region    Serialization
+        public static class CustomTypeRegistration
+        {
+            // Must use an nused byte code (0–255) //
+                private const byte MATCH_PACKET_CODE = 101;
+
+            [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
+                public static void Register()
+                {
+                    PhotonPeer.RegisterType(
+                        typeof(MatchPacket),
+                        MATCH_PACKET_CODE,
+                        SerializeMatchPacket,
+                        DeserializeMatchPacket
+                    );
+                }
+                private static byte[] SerializeMatchPacket(object Obj_CustomObject)
+                {
+                    MatchPacket MP_Data = (MatchPacket) Obj_CustomObject;
+                    using MemoryStream MS_Stream = new MemoryStream();
+                    using BinaryWriter BW_Writer = new BinaryWriter(MS_Stream);
+                    BW_Writer.Write(MP_Data.Color);
+                    return MS_Stream.ToArray();
+                }
+                private static object DeserializeMatchPacket(byte[] By_A1_Bytes)
+                {
+                    using MemoryStream MS_Stream = new MemoryStream(By_A1_Bytes);
+                    using BinaryReader BW_Reader = new BinaryReader(MS_Stream);
+                    return new MatchPacket
+                    {
+                        Color = BW_Reader.ReadInt32()
+                    };
+                }
+        }
+    #endregion Serialization
+#endregion Custom Package Transmission
 public class MasterManager : BaseManager<MasterManager>
 {
     #region    Variables
@@ -173,26 +222,32 @@ public class MasterManager : BaseManager<MasterManager>
             }
         #endregion Override Methods
         #region    Custom Methods
-            public void StartUpProceed()
-            {
-                R_Bool_StartupAwait?.TrySetResult(true);
-            }
-            private object UpdateSubManager(object Obj_Instance, object Obj_This, GameObject GObj_This)
-            {
-                switch (Obj_Instance)
+            #region    Manager
+                public void StartUpProceed()
                 {
-                    case null:
-                        GObj_This.transform.SetParent(_instance.gameObject.transform);
-                        return Obj_This;
-                    default:
-                        return Obj_Instance;
+                    R_Bool_StartupAwait?.TrySetResult(true);
                 }
-            }
-            private GameObject ClearSubManager(GameObject GObj_This) 
-            {
-                Destroy(GObj_This);
-                return null;
-            }
+                private object UpdateSubManager(object Obj_Instance, object Obj_This, GameObject GObj_This)
+                {
+                    switch (Obj_Instance)
+                    {
+                        case null:
+                            GObj_This.transform.SetParent(_instance.gameObject.transform);
+                            return Obj_This;
+                        default:
+                            return Obj_Instance;
+                    }
+                }
+                private GameObject ClearSubManager(GameObject GObj_This) 
+                {
+                    Destroy(GObj_This);
+                    return null;
+                }
+            #endregion Manager
+            #region    Custom Package Transmission
+                #region    Custom Package
+                #endregion Custom Package
+            #endregion Custom Package Transmission
         #endregion Custom Methods
     #endregion Methods
 }

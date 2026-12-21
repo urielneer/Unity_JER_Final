@@ -21,9 +21,11 @@ public class MenuButtonColor : BaseMenuElement
                 // Resume Base //
                     base.Awake();
                 // Variables //
-                    if (MasterContainer == null)
+                    if (MenuManager.Instance != null)
                     {
-                        SwitchStatus(_isActive);
+                        if (MenuManager.Instance.CurrentMenu != null)
+                            if ("TitleMenu" == MenuManager.Instance.CurrentMenu.MenuName)
+                                SwitchStatus(_isActive);
                     }
             }
             protected override void OnValidate()
@@ -31,9 +33,11 @@ public class MenuButtonColor : BaseMenuElement
                 // Resume Base //
                     base.OnValidate();
                 // Variables // 
-                    if (MasterContainer == null)
+                    if (MenuManager.Instance != null)
                     {
-                        SwitchStatus(_isActive);
+                        if (MenuManager.Instance.CurrentMenu != null)
+                            if ("TitleMenu" == MenuManager.Instance.CurrentMenu.MenuName)
+                                SwitchStatus(_isActive);
                     }
             }
             #pragma warning disable CS1998
@@ -41,7 +45,9 @@ public class MenuButtonColor : BaseMenuElement
             #pragma warning restore CS1998
             {
                 // Variables //
-                    SwitchStatus(_isActive);
+                    if (MenuManager.Instance.CurrentMenu != null)
+                        if ("TitleMenu" == MenuManager.Instance.CurrentMenu.MenuName)
+                            SwitchStatus(R_BoolIsActive);
             }
         #endregion Unity Methods
         #region    Override Methods
@@ -65,10 +71,14 @@ public class MenuButtonColor : BaseMenuElement
         #region    Custom Methods
             public void SwitchStatus(bool Bool_Input)
             {
-                if (Bool_Input)
-                    foreach (Transform Tfrm_Button in this.transform.parent.transform)
-                        Tfrm_Button.GetComponent<MenuButtonColor>().ApplyStatus(false);
-                ApplyStatus(true);
+                if (MenuManager.Instance.CurrentMenu != null)
+                    if ("TitleMenu" == MenuManager.Instance.CurrentMenu.MenuName)
+                    {
+                        if (Bool_Input)
+                            foreach (Transform Tfrm_Button in this.transform.parent.transform)
+                                Tfrm_Button.GetComponent<MenuButtonColor>().ApplyStatus(false);
+                        ApplyStatus(true);
+                    }
             }
             public void ApplyStatus(bool Bool_Input)
             {

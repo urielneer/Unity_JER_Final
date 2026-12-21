@@ -18,7 +18,7 @@ using UnityEngine.UI;
         ListContainer
     }
 #endregion Enumerators
-public class MenuManager : BaseManager<CharacterManager>
+public class MenuManager : BaseManager<MenuManager>
 {
     #region    Variables
         #region    Menu
@@ -34,7 +34,9 @@ public class MenuManager : BaseManager<CharacterManager>
             private Sprite[] Spr_LanguageSprites;
             [SerializeField] private UnityEngine.UI.Image _languageImage;
             private UnityEngine.UI.Image I_Image_Cillinder;
-        #endregion Menu
+            [SerializeField] Transform _colorContaiiner;
+            Transform Tfrm_ColorContaiiner;
+    #endregion Menu
     #endregion Variables
     #region    Dictionaries
         private static readonly Dictionary<int, (string En, string Es)> Dic_Localization = new Dictionary<int, (string, string)>
@@ -89,6 +91,8 @@ public class MenuManager : BaseManager<CharacterManager>
 
                     Spr_LanguageSprites = _languageSprites;                    
                     I_Image_Cillinder = _languageImage;
+                    
+                    Tfrm_ColorContaiiner = _colorContaiiner;
             }
 
         #endregion Unity Methods
@@ -106,6 +110,8 @@ public class MenuManager : BaseManager<CharacterManager>
                     {
                         case 0:
                             SetLocalization(Int_LanguajeIndex);
+                            foreach (Transform Tfrm_Button in Tfrm_ColorContaiiner)
+                                Tfrm_Button.GetComponent<MenuButtonColor>().OnStartUp();
                         break;
                         case 2: // Level //
                             // Transfer Map Bounds //

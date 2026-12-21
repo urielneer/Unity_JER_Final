@@ -2,7 +2,7 @@ using Photon.Pun;
 using UnityEngine;
 using System.Collections;
 
-public class PowerUp : MonoBehaviourPunCallbacks
+public class PowerUp : MonoBehaviourPunCallbacks, IPunObservable
 {
     #region    Variables
         #region    Controls 
@@ -140,7 +140,12 @@ public class PowerUp : MonoBehaviourPunCallbacks
                 {
                     PhotonNetwork.Destroy(gameObject);
                 }
-            }    
-        #endregion PUN  
+            }
+
+    public void OnPhotonSerializeView(PhotonStream stream, PhotonMessageInfo info)
+    {
+        throw new System.NotImplementedException();
+    }
+    #endregion PUN  
     #endregion Methods
 }

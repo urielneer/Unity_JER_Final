@@ -21,14 +21,21 @@ using System;
 using UnityEngine.UI;
 #endregion "using" Script Clarification
 
-public class MapManager : BaseManager<MapManager> 
+public class MapManager : BaseManager<MapManager>, IOnEventCallback
 {
+    #region    Custom Package Transmission
+
+    #endregion Custom Package Transmission
+    #region    Custom Package Transmission
+        // Event codes must be between 1 and 199 //
+        private const byte EVENT_MATCH_PACKET = 51;
+    #endregion Custom Package Transmission
     #region    Variables
         [Header(" LiveOps")]
-            float[] IO_Flt_PowerUpSpeedLimits;
+            float[] IO_Flt_PowerUpSpeedLimits = null;
             public float[] PowerUpSpeedLimits => IO_Flt_PowerUpSpeedLimits;
-            float[] IO_Flt_PowerUpLifeLimits;
-            public float[] PowerUpLifeLimits => IO_Flt_PowerUpLifeLimits;
+            float[] IO_Flt_PowerUpLifeLimits  = null;
+    public float[] PowerUpLifeLimits => IO_Flt_PowerUpLifeLimits;
         [Space(10)]
         [Header(" API")]
             int IO_Int_ClimateRegion = 0;
@@ -82,6 +89,10 @@ public class MapManager : BaseManager<MapManager>
                 // Singleton Operations //
                     base.Awake();
             }
+            #region    Custom Package Transmission
+                public override void OnEnable() => PhotonNetwork.AddCallbackTarget(this);
+                public override void OnDisable() => PhotonNetwork.RemoveCallbackTarget(this);
+            #endregion Custom Package Transmission
         #endregion Unity Methods
         #region    Override Methods
             public async override void OnStartUp()
@@ -144,9 +155,18 @@ public class MapManager : BaseManager<MapManager>
 
                                     Debug.Log("[Map Manager] Status: Client Loaded Map");
                                 }
+                            // Character Colors //
+                                MasterManager.Instance.MenuManager.OpenMenu("LoadingMenu");
+                                #region    Custom Package Transmission
+                                    MatchPacket MP_Packet = new MatchPacket
+                                    {
+                                        Color = CharacterManager.Instance.ColorIndex
+                                    };
+                                    SendMatchPacket(MP_Packet);
+                                    Debug.Log("Send the color: "+ MP_Packet.Color + " / " + CharacterManager.Instance.ColorIndex);
+                                #endregion Custom Package Transmission
                             // Weather //
                                 // Get //
-                                    MasterManager.Instance.MenuManager.OpenMenu("LoadingMenu");
                                     O_Bool_ClimateQuery = new TaskCompletionSource<bool>();
                                     O_Bool_ClimateCompleted = new TaskCompletionSource<bool>();
                                     if (PhotonNetwork.IsMasterClient)
@@ -287,61 +307,85 @@ public class MapManager : BaseManager<MapManager>
                     #endregion Await 
                 #endregion RPC
             #endregion PUN
-        #endregion Custom Methods   
-        #region    API   
-            [Serializable]
-            private class OpenMeteoResponse
-            {
-                public CurrentWeather current;
-            }
-
-            [Serializable]
-            private class CurrentWeather
-            {
-                public string time;
-                public float temperature_2m;
-                public int relative_humidity_2m;
-                public int weather_code;
-                public float wind_speed_10m;
-            }
-
-            public void FetchConnectedRegionClimate()
-            {
-                // PhotonNetwork.CloudRegion returns e.g. "sa/*" or "us"
-                string Str_RawRegion = PhotonNetwork.CloudRegion ?? "sa";
-                string Str_RegionCode = Str_RawRegion.Split('/')[0].Trim();
-
-                if (Dic_RegionCoords.TryGetValue(Str_RegionCode, out var info))
-                    StartCoroutine(GetWeatherCoroutine(Str_RegionCode, info.City, info.Lat, info.Lon));
-                else
-/* ! */             Debug.LogWarning($"Unknown PUN region code: {Str_RegionCode}");
-            }
-
-            private IEnumerator GetWeatherCoroutine(string code, string city, float lat, float lon)
-            {
-                string Str_Url = string.Format(
-                    CultureInfo.InvariantCulture,
-                    "https://api.open-meteo.com/v1/forecast?latitude={0}&longitude={1}&current=temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m",
-                    lat, lon
-                );
-
-                using (UnityWebRequest request = UnityWebRequest.Get(Str_Url))
+            #region    API   
+                [Serializable]
+                private class OpenMeteoResponse
                 {
-                    yield return request.SendWebRequest();
-
-                    if (request.result == UnityWebRequest.Result.Success)
-                    {
-                        OpenMeteoResponse OMR_Data = JsonUtility.FromJson<OpenMeteoResponse>(request.downloadHandler.text);
-                        IO_Int_ClimateRegion = OMR_Data.current.weather_code;
-                        O_Bool_ClimateQuery?.TrySetResult(true);
-                        Debug.Log($"[{code.ToUpper()} - {city}] Temp: {OMR_Data.current.temperature_2m:F1}°C | Humidity: {OMR_Data.current.relative_humidity_2m}% | Wind: {OMR_Data.current.wind_speed_10m:F1} km/h | WMO Code: {OMR_Data.current.weather_code}");
-                    }
-                    else
-                    {
-/* ! */                 Debug.LogError($"Open-Meteo request failed: {request.error}");
-                    }
+                    public CurrentWeather current;
                 }
-            } 
-        #endregion API 
+
+                [Serializable]
+                private class CurrentWeather
+                {
+                    public string time;
+                    public float temperature_2m;
+                    public int relative_humidity_2m;
+                    public int weather_code;
+                    public float wind_speed_10m;
+                }
+
+                public void FetchConnectedRegionClimate()
+                {
+                    // PhotonNetwork.CloudRegion returns e.g. "sa/*" or "us"
+                    string Str_RawRegion = PhotonNetwork.CloudRegion ?? "sa";
+                    string Str_RegionCode = Str_RawRegion.Split('/')[0].Trim();
+
+                    if (Dic_RegionCoords.TryGetValue(Str_RegionCode, out var info))
+                        StartCoroutine(GetWeatherCoroutine(Str_RegionCode, info.City, info.Lat, info.Lon));
+                    else
+    /* ! */             Debug.LogWarning($"Unknown PUN region code: {Str_RegionCode}");
+                }
+
+                private IEnumerator GetWeatherCoroutine(string code, string city, float lat, float lon)
+                {
+                    string Str_Url = string.Format(
+                        CultureInfo.InvariantCulture,
+                        "https://api.open-meteo.com/v1/forecast?latitude={0}&longitude={1}&current=temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m",
+                        lat, lon
+                    );
+
+                    using (UnityWebRequest request = UnityWebRequest.Get(Str_Url))
+                    {
+                        yield return request.SendWebRequest();
+
+                        if (request.result == UnityWebRequest.Result.Success)
+                        {
+                            OpenMeteoResponse OMR_Data = JsonUtility.FromJson<OpenMeteoResponse>(request.downloadHandler.text);
+                            IO_Int_ClimateRegion = OMR_Data.current.weather_code;
+                            O_Bool_ClimateQuery?.TrySetResult(true);
+                            Debug.Log($"[{code.ToUpper()} - {city}] Temp: {OMR_Data.current.temperature_2m:F1}°C | Humidity: {OMR_Data.current.relative_humidity_2m}% | Wind: {OMR_Data.current.wind_speed_10m:F1} km/h | WMO Code: {OMR_Data.current.weather_code}");
+                        }
+                        else
+                        {
+    /* ! */                 Debug.LogError($"Open-Meteo request failed: {request.error}");
+                        }
+                    }
+                } 
+            #endregion API 
+            #region    Custom Package Transmission
+                public void SendMatchPacket(MatchPacket MP_Packet, bool Bool_Reliable = true)
+                {
+                    RaiseEventOptions REO_Options = new RaiseEventOptions
+                    {
+                        Receivers = ReceiverGroup.Others // or ReceiverGroup.All / MasterClient
+                    };
+
+                    SendOptions SO_SendOptions = new SendOptions
+                    {
+                        Reliability = Bool_Reliable
+                    };
+
+                    PhotonNetwork.RaiseEvent(EVENT_MATCH_PACKET, MP_Packet, REO_Options, SO_SendOptions);
+                }
+                public void OnEvent(EventData ED_PhotonEvent)
+                {
+                    if (ED_PhotonEvent.Code != EVENT_MATCH_PACKET) return;
+
+                    MatchPacket MP_Received = (MatchPacket) ED_PhotonEvent.CustomData;
+                    CharacterManager.Instance.EnemyRecolor(MP_Received.Color);
+                    Debug.Log("Recieved the color: "+ MP_Received.Color);
+                }
+            #endregion Custom Package Transmission
+        #endregion Custom Methods   
     #endregion Methods
 }

@@ -143,6 +143,10 @@ public class CharacterManager : BaseManager<CharacterManager>
             {
                 R_Int_ColorIndex = Int_Index;
             }
+            public void EnemyRecolor(int Int_Index)
+            {
+                ((EnemyCharacter) IO_Ctm_BP_EnemyPlayer).ChangeColor(Int_Index);
+            }
             public void LiveOpsRequest(float Flt_MaxHealth, float Flt_HealthRegen, float Flt_Damage, float Flt_MaxWindhorn, float Flt_WindhornRegen, float Flt_WindhornSpoil, float Flt_WindhornDelay, float[] FltA1_AnimationSpeed)
             {
                 IO_Flt_MaxHealth = Flt_MaxHealth;
@@ -203,12 +207,6 @@ public class CharacterManager : BaseManager<CharacterManager>
             #endregion Hastable  
             #region    RPC
                 #region    Regular
-                    [PunRPC]
-                    private void RPC_CharacterColor(int Int_Input)
-                    {
-                        //R_IntA1_ColorIndex[1] = Int_Input;
-                        ((EnemyCharacter) EnemyPlayer).ChangeColor(Int_Input);
-                    }
                     public void UpdateAllCharacterManagers(Hashtable Hsh_Input)
                     {
                         GetComponent<PhotonView>().RPC(nameof(RPC_SpawnCharacter), RpcTarget.All, Hsh_Input); 

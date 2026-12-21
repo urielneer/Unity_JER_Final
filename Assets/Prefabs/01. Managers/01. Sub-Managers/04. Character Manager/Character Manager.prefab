@@ -47,13 +47,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   _colors:
   - {r: 1, g: 1, b: 1, a: 1}
-  - {r: 1, g: 0, b: 0, a: 1}
-  - {r: 0, g: 1, b: 0, a: 1}
-  - {r: 0, g: 0, b: 1, a: 1}
-  - {r: 0.5, g: 0.5, b: 0.5, a: 1}
-  - {r: 1, g: 0, b: 1, a: 1}
-  - {r: 1, g: 1, b: 0, a: 1}
-  - {r: 0, g: 1, b: 1, a: 1}
+  - {r: 1, g: 0.5, b: 0.5, a: 1}
+  - {r: 0.5, g: 1, b: 0.5, a: 1}
+  - {r: 0.5, g: 0.5, b: 1, a: 1}
+  - {r: 1, g: 0.5, b: 1, a: 1}
+  - {r: 1, g: 1, b: 0.5, a: 1}
+  - {r: 0.5, g: 1, b: 1, a: 1}
   _shootCooldown: 0.5
   _ownPlayer: {fileID: 0}
   _enemyPlayer: {fileID: 0}

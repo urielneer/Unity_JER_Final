@@ -47,6 +47,9 @@ public class PowerUpContainer : MonoBehaviourPunCallbacks
             public async virtual void OnFixedUpdate(float Flt_FixedDT)
             #pragma warning restore CS1998
             {
+                // Force Exit //
+                    if ((MapManager.Instance.PowerUpSpeedLimits != null) || (MapManager.Instance.PowerUpLifeLimits != null))
+                        return;
                 // Update Children //
                     int Int_ChildCount = 0;
                     foreach (Transform Tfrm_PowerUp in this.gameObject.transform)
@@ -54,49 +57,49 @@ public class PowerUpContainer : MonoBehaviourPunCallbacks
                         Tfrm_PowerUp.GetComponent<PowerUp>().OnUpdate(Flt_FixedDT);
                         Int_ChildCount++;
                     }
-                if (PhotonNetwork.IsMasterClient)
-                {
-                    // Timer //
-                        if (Int_ChildCount <= Int_MaxPowerUps)
-                            Flt_Timer += Flt_FixedDT;
-                        else
-                            Flt_Timer = 0;
-                    // Spawn //
-                        if (Flt_Timer >= Flt_WaitTime)
-                        {
-                            // Variables //
-                                int Int_SpawnPointIndex = Random.Range(0,2);
-                                int Int_Direction = (Int_SpawnPointIndex == 0) ?
-                                                        1:
-                                                        0; 
-                                float Flt_Speed = Random.Range(MapManager.Instance.PowerUpSpeedLimits[0], MapManager.Instance.PowerUpSpeedLimits[1]);
-                                float Flt_Lifespan = Random.Range(MapManager.Instance.PowerUpLifeLimits[0], MapManager.Instance.PowerUpLifeLimits[1]);
-                                int Int_Type = Random.Range(0,2);
-                                float Flt_YPos = Random.Range(0, I_Flt_MaxSpawnHeight);
-                            // Original //
-                                GameObject GObj_New = PhotonNetwork.Instantiate
-                                                      (
-                                                          "PowerUp", 
-                                                          Vector2.zero, 
-                                                          Quaternion.identity
-                                                      );
-                                object[] Obj_Data = new object[] 
-                                {
-                                    Int_SpawnPointIndex, 
-                                    Flt_YPos,
-                                    Int_Direction, 
-                                    Flt_Speed,
-                                    Int_Type,
+                    if (PhotonNetwork.IsMasterClient)
+                    {
+                        // Timer //
+                            if (Int_ChildCount <= Int_MaxPowerUps)
+                                Flt_Timer += Flt_FixedDT;
+                            else
+                                Flt_Timer = 0;
+                        // Spawn //
+                            if (Flt_Timer >= Flt_WaitTime)
+                            {
+                                // Variables //
+                                    int Int_SpawnPointIndex = Random.Range(0,2);
+                                    int Int_Direction = (Int_SpawnPointIndex == 0) ?
+                                                            1:
+                                                            0; 
+                                    float Flt_Speed = Random.Range(MapManager.Instance.PowerUpSpeedLimits[0], MapManager.Instance.PowerUpSpeedLimits[1]);
+                                    float Flt_Lifespan = Random.Range(MapManager.Instance.PowerUpLifeLimits[0], MapManager.Instance.PowerUpLifeLimits[1]);
+                                    int Int_Type = Random.Range(0,2);
+                                    float Flt_YPos = Random.Range(0, I_Flt_MaxSpawnHeight);
+                                // Original //
+                                    GameObject GObj_New = PhotonNetwork.Instantiate
+                                                          (
+                                                              "PowerUp", 
+                                                              Vector2.zero, 
+                                                              Quaternion.identity
+                                                          );
+                                    object[] Obj_Data = new object[] 
+                                    {
+                                        Int_SpawnPointIndex, 
+                                        Flt_YPos,
+                                        Int_Direction, 
+                                        Flt_Speed,
+                                        Int_Type,
 
-                                    GObj_New.GetPhotonView().ViewID
-                                };
-                                GObj_New.transform.SetParent(this.transform);
-                                GObj_New.GetComponent<PowerUp>().Spawn(Obj_Data);
-                                GetComponent<PhotonView>().RPC(nameof(RPC_ForceMirrorSpawnToClients), RpcTarget.Others, (object)Obj_Data); 
-                            // Counter //     
-                                Flt_Timer -= Flt_WaitTime;
-                        }
-                }
+                                        GObj_New.GetPhotonView().ViewID
+                                    };
+                                    GObj_New.transform.SetParent(this.transform);
+                                    GObj_New.GetComponent<PowerUp>().Spawn(Obj_Data);
+                                    GetComponent<PhotonView>().RPC(nameof(RPC_ForceMirrorSpawnToClients), RpcTarget.Others, (object)Obj_Data); 
+                                // Counter //     
+                                    Flt_Timer -= Flt_WaitTime;
+                            }
+                    }
             }
         #endregion Override Methods
         #region    Custom Methods

@@ -50,30 +50,6 @@ public class MenuListContainerPlayer : BaseMenuListContainer
                     Ctm_MLEP_Temp.SetUp(MasterContainer.gameObject, Str_Temp);
                     return Ctm_MLEP_Temp;
             }
-
-            public void UpdateColorIndex(int[] Int_A1_Index)
-            {
-                Int_A1_ColorIndexes[Int_A1_Index[0]] = Int_A1_Index[1];
-                GetComponent<PhotonView>().RPC(nameof(RPC_UpdateColorIndex), RpcTarget.Others, Int_A1_Index[1]); 
-            }
-            [PunRPC]
-            public void RPC_UpdateColorIndex(int Int_Index)
-            {
-                transform.GetChild((PhotonNetwork.IsMasterClient) ? 1 : 0).gameObject.GetComponent<MenuListElementPlayer>().UpdateColorIndex(Int_Index);
-            }
-
-            public void SetAllColors()
-            {
-                GetComponent<PhotonView>().RPC(nameof(RPC_SetAllColors), RpcTarget.All); 
-            }
-            [PunRPC]
-            public void RPC_SetAllColors()
-            {
-                int Int_Master = CharacterManager.Instance.ColorIndex;
-                Transform Tfrm_Parent = this.transform;
-                foreach (Transform Tfrm_Element in Tfrm_Parent)
-                    Tfrm_Element.gameObject.GetComponent<MenuListElementPlayer>().ColorUpdate();
-            }
         #endregion Override Methods
     #endregion Methods
 }

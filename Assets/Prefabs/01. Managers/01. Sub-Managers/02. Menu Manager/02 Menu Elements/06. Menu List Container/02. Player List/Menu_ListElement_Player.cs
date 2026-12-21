@@ -45,12 +45,6 @@ public class MenuListElementPlayer : BaseMenuListElement
                     base.SetUp(GObj_Master, Obj_Element);
                 // Appearance //
                     MasterContainer.AddNewElement(I_BML_Element);
-                    if (CharacterManager.Instance != null)
-                    {
-                        CharacterManager.Instance.ColorUpdate(0);
-                        Int_ColorIndex = transform.parent.GetComponent<MenuListContainerPlayer>().ColorIndexes[0];
-                        //StartChangeColor();
-                    }
                 return this;
             }
             public override void SetMasterContainer(GameObject GObj_Master) 
@@ -90,64 +84,6 @@ public class MenuListElementPlayer : BaseMenuListElement
             }
         #endregion Override Methods
         #region    Custom Methods
-            public void UpdateColorIndex(int Int_Index)
-            {   
-                Int_ColorIndex = Int_Index; 
-            }
-            public void ChangeColor()
-            {   
-                // Variables //
-                    Transform Tfrm_Master = null;
-                    Transform Tfrm_Other = null;
-                    int Int_Master = -1;
-                    int Int_Other = -1;
-                    int[] Int_A1_Indexes = {-1, -1}; // 0: Self | 1: Enemy //
-                    if (transform.parent.transform.childCount > 1)
-                    {
-                        Tfrm_Master = transform.parent.transform.GetChild((PhotonNetwork.IsMasterClient) ? 0 : 1).transform;
-                        Tfrm_Other = transform.parent.transform.GetChild((PhotonNetwork.IsMasterClient) ? 1 : 0).transform;
-                        Int_Master = Tfrm_Master.gameObject.GetComponent<MenuListElementPlayer>().ColorIndex;
-                        Int_Other = Tfrm_Other.gameObject.GetComponent<MenuListElementPlayer>().ColorIndex;
-                    }
-                    else
-                    {
-                        Tfrm_Master = this.transform;
-                        Tfrm_Other = null;
-                        Int_Master = Tfrm_Master.gameObject.GetComponent<MenuListElementPlayer>().ColorIndex;
-                        Int_Other = -1;
-                    }
-                    if (PhotonNetwork.IsMasterClient)
-                        Int_A1_Indexes = new int[] { Int_Master, Int_Other };
-                    else
-                        Int_A1_Indexes = new int[] { Int_Other, Int_Master };
-                // Indexes //
-                    if (CharacterManager.Instance != null)
-                    {
-                        // Next //
-                            if (Int_A1_Indexes[0] + 1 == Int_A1_Indexes[1])
-                                Int_A1_Indexes[0] += 2;
-                            else
-                                Int_A1_Indexes[0] += 1;
-
-                        // Out Of Bounds //
-                            if (Int_A1_Indexes[0] >= CharacterManager.Instance.Colors.Length)
-                                if (0 == Int_A1_Indexes[1])
-                                    Int_A1_Indexes[0] = 0;
-                                else
-                                    Int_A1_Indexes[0] = 1;
-                        transform.parent.transform.GetChild((PhotonNetwork.IsMasterClient) ? 0 : 1).gameObject.GetComponent<MenuListElementPlayer>().UpdateColorIndex(Int_A1_Indexes[0]);
-                        transform.parent.GetComponent<MenuListContainerPlayer>().UpdateColorIndex(new int[] { transform.GetSiblingIndex(), Int_A1_Indexes[0] });
-                        CharacterManager.Instance.ColorUpdate(Int_A1_Indexes[0]);
-                    // Color Update //  
-                        transform.parent.GetComponent<MenuListContainerPlayer>().SetAllColors(); 
-                }
-            }
-            public void ColorUpdate()
-            {
-                I_Btn_Button.image.color = (Int_ColorIndex != -1) ?
-                                                (CharacterManager.Instance.Colors[Int_ColorIndex]) :
-                                                Color.black;
-            }
         #endregion Custom Methods
     #endregion Methods
 }
