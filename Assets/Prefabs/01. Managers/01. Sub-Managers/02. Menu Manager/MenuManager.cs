@@ -47,33 +47,34 @@ public class MenuManager : BaseManager<CharacterManager>
                 { 03, ("Create Room"   , "Crear Sala"        ) },
                 { 04, ("User Name:"    , "Nombre De Usuario:") },
                 { 05, ("Username"      , "Usuario "          ) },
-                { 06, ("Language:"     , "Lenguaje:"         ) },
-                { 07, ("Quit Game"     , "Salir Del Juego"   ) },
+                { 06, ("Color:"        , "Color:"            ) },
+                { 07, ("Language:"     , "Lenguaje:"         ) },
+                { 08, ("Quit Game"     , "Salir Del Juego"   ) },
             // Find //
-                { 08, ("Find Room"     , "Buscar Sala"       ) },
-                { 09, ("Return"        , "Volver"            ) },
+                { 09, ("Find Room"     , "Buscar Sala"       ) },
+                { 10, ("Return"        , "Volver"            ) },
             // Create //
-                { 10, ("Create Room"   , "Crear Sala"        ) },
-                { 11, ("Room Name:"    , "Nombre De La Sala:") },
-                { 12, ("Room Name"     , "Nombre De La Sala" ) },
-                { 13, ("Create"        , "Crear"             ) },
-                { 14, ("Return"        , "Volver"            ) },
+                { 11, ("Create Room"   , "Crear Sala"        ) },
+                { 12, ("Room Name:"    , "Nombre De La Sala:") },
+                { 13, ("Room Name"     , "Nombre De La Sala" ) },
+                { 14, ("Create"        , "Crear"             ) },
+                { 15, ("Return"        , "Volver"            ) },
             // Quit //
-                { 15, ("Exit Game"     , "Salir Del Juego"   ) },
-                { 16, ("Exit"          , "Salir"             ) },
-                { 17, ("Return"        , "Volver"            ) },
+                { 16, ("Exit Game"     , "Salir Del Juego"   ) },
+                { 17, ("Exit"          , "Salir"             ) },
+                { 18, ("Return"        , "Volver"            ) },
             // Waiting //
-                { 18, ("Waiting Room"  , "Sala De Espera"    ) },
-                { 19, ("Room: "        , "Sala: "            ) },
-                { 20, ("Leave Room"    , "Abandonar Sala"    ) },
-                { 21, ("Start"         , "Empezar"           ) },
+                { 19, ("Waiting Room"  , "Sala De Espera"    ) },
+                { 20, ("Room: "        , "Sala: "            ) },
+                { 21, ("Leave Room"    , "Abandonar Sala"    ) },
+                { 22, ("Start"         , "Empezar"           ) },
             // Pause //
-                { 22, ("Leave Game"    , "Abandonar Juego"   ) },
-                { 23, ("Return"        , "Volver"            ) },
-                { 24, ("Main Menu"     , "Menu Principal"    ) },
+                { 23, ("Leave Game"    , "Abandonar Juego"   ) },
+                { 24, ("Return"        , "Volver"            ) },
+                { 25, ("Main Menu"     , "Menu Principal"    ) },
             // HUD //
-                { 25, ("Pause\r\n(Esc)", "Pausar\r\n(Esc)"   ) },
-                { 26, ("Shoot = Left Mouse Button\r\nAir Horn = Middle Mouse Button\r\nReload = Right Mouse Button", "Disparar = Botón izquierdo (Mouse)\r\nBocina = Botón Medio (Mouse)\r\nRecargar = Botón derecho (Mouse)") }
+                { 26, ("Pause\r\n(Esc)", "Pausar\r\n(Esc)"   ) },
+                { 27, ("Shoot = Left Mouse Button\r\nAir Horn = Middle Mouse Button\r\nReload = Right Mouse Button", "Disparar = Botón izquierdo (Mouse)\r\nBocina = Botón Medio (Mouse)\r\nRecargar = Botón derecho (Mouse)") }
         };
     #endregion Dictionaries
     #region    Methods
