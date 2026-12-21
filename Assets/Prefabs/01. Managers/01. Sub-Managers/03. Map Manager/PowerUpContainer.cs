@@ -48,8 +48,6 @@ public class PowerUpContainer : MonoBehaviourPunCallbacks
             #pragma warning restore CS1998
             {
                 // Force Exit //
-                    if ((MapManager.Instance.PowerUpSpeedLimits != null) || (MapManager.Instance.PowerUpLifeLimits != null))
-                        return;
                 // Update Children //
                     int Int_ChildCount = 0;
                     foreach (Transform Tfrm_PowerUp in this.gameObject.transform)
@@ -59,6 +57,7 @@ public class PowerUpContainer : MonoBehaviourPunCallbacks
                     }
                     if (PhotonNetwork.IsMasterClient)
                     {
+        Debug.Log(Int_ChildCount +"<="+ Int_MaxPowerUps);
                         // Timer //
                             if (Int_ChildCount <= Int_MaxPowerUps)
                                 Flt_Timer += Flt_FixedDT;

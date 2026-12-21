@@ -32,9 +32,9 @@ public class MapManager : BaseManager<MapManager>, IOnEventCallback
     #endregion Custom Package Transmission
     #region    Variables
         [Header(" LiveOps")]
-            float[] IO_Flt_PowerUpSpeedLimits = null;
+            float[] IO_Flt_PowerUpSpeedLimits = new float[]{ 0, 0 };
             public float[] PowerUpSpeedLimits => IO_Flt_PowerUpSpeedLimits;
-            float[] IO_Flt_PowerUpLifeLimits  = null;
+            float[] IO_Flt_PowerUpLifeLimits  = new float[] { 0, 0 };
     public float[] PowerUpLifeLimits => IO_Flt_PowerUpLifeLimits;
         [Space(10)]
         [Header(" API")]
