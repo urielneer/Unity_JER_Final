@@ -69,17 +69,10 @@ public class MenuListContainerPlayer : BaseMenuListContainer
             [PunRPC]
             public void RPC_SetAllColors()
             {
-                Transform Tfrm_Parent = this.transform;
                 int Int_Master = CharacterManager.Instance.ColorIndex;
-                    Tfrm_Parent.GetChild(0).gameObject.GetComponent<MenuListElementPlayer>().Button.image.color = (Tfrm_Parent.GetChild(0).gameObject.GetComponent<MenuListElementPlayer>().ColorIndex != -1) ?
-                                                                                                                    (CharacterManager.Instance.Colors[Tfrm_Parent.GetChild(0).gameObject.GetComponent<MenuListElementPlayer>().ColorIndex]) :
-                                                                                                                    Color.black;
-                if (Tfrm_Parent.childCount > 1)
-                {
-                    Tfrm_Parent.GetChild(1).gameObject.GetComponent<MenuListElementPlayer>().Button.image.color = (Tfrm_Parent.GetChild(1).gameObject.GetComponent<MenuListElementPlayer>().ColorIndex != -1) ?
-                                                                                                                    (CharacterManager.Instance.Colors[Tfrm_Parent.GetChild(1).gameObject.GetComponent<MenuListElementPlayer>().ColorIndex]) :
-                                                                                                                    Color.black;
-                }
+                Transform Tfrm_Parent = this.transform;
+                foreach (Transform Tfrm_Element in Tfrm_Parent)
+                    Tfrm_Element.gameObject.GetComponent<MenuListElementPlayer>().ColorUpdate();
             }
         #endregion Override Methods
     #endregion Methods

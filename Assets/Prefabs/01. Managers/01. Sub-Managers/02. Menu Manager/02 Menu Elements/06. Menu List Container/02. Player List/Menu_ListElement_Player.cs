@@ -47,8 +47,8 @@ public class MenuListElementPlayer : BaseMenuListElement
                     MasterContainer.AddNewElement(I_BML_Element);
                     if (CharacterManager.Instance != null)
                     {
-                        CharacterManager.Instance.ColorUpdate(-1);
-                    Int_ColorIndex = transform.parent.GetComponent<MenuListContainerPlayer>().ColorIndexes[0];
+                        CharacterManager.Instance.ColorUpdate(0);
+                        Int_ColorIndex = transform.parent.GetComponent<MenuListContainerPlayer>().ColorIndexes[0];
                         //StartChangeColor();
                     }
                 return this;
@@ -130,8 +130,8 @@ public class MenuListElementPlayer : BaseMenuListElement
                                 Int_A1_Indexes[0] += 1;
 
                         // Out Of Bounds //
-                            if (Int_A1_Indexes[0] + 1 >= CharacterManager.Instance.Colors.Length)
-                                if (0 >= Int_A1_Indexes[1])
+                            if (Int_A1_Indexes[0] >= CharacterManager.Instance.Colors.Length)
+                                if (0 == Int_A1_Indexes[1])
                                     Int_A1_Indexes[0] = 0;
                                 else
                                     Int_A1_Indexes[0] = 1;
@@ -141,6 +141,12 @@ public class MenuListElementPlayer : BaseMenuListElement
                     // Color Update //  
                         transform.parent.GetComponent<MenuListContainerPlayer>().SetAllColors(); 
                 }
+            }
+            public void ColorUpdate()
+            {
+                I_Btn_Button.image.color = (Int_ColorIndex != -1) ?
+                                                (CharacterManager.Instance.Colors[Int_ColorIndex]) :
+                                                Color.black;
             }
         #endregion Custom Methods
     #endregion Methods
