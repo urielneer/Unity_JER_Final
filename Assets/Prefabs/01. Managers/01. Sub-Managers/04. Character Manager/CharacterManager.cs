@@ -142,7 +142,6 @@ public class CharacterManager : BaseManager<CharacterManager>
             public void ColorUpdate(int Int_Index)
             {
                 R_Int_ColorIndex = Int_Index;
-                GetComponent<PhotonView>().RPC(nameof(RPC_CharacterColor), RpcTarget.Others, Int_Index); 
             }
             public void LiveOpsRequest(float Flt_MaxHealth, float Flt_HealthRegen, float Flt_Damage, float Flt_MaxWindhorn, float Flt_WindhornRegen, float Flt_WindhornSpoil, float Flt_WindhornDelay, float[] FltA1_AnimationSpeed)
             {
@@ -154,27 +153,6 @@ public class CharacterManager : BaseManager<CharacterManager>
                 IO_Flt_WindhornSpoil = Flt_WindhornSpoil;
                 IO_Flt_WindhornDelay = Flt_WindhornDelay;
                 IO_FltA1_AnimationSpeed = FltA1_AnimationSpeed;
-            }
-            private MenuTypeHUD GetHUD()
-            {
-                BaseMenuType Ctm_BMT_HUD = MasterManager.Instance.MenuManager.GetMenuReference("HUD");
-                if (Ctm_BMT_HUD == null) return null;
-                return Ctm_BMT_HUD.gameObject.GetComponent<MenuTypeHUD>();
-            }
-            private System.Collections.IEnumerator ShowRoleRoutine()
-            {
-                // Esperar a que el HUD este abierto - Arranca con el LoadingMenu adelante //
-                    float Flt_Timeout = 10f;
-                    MenuTypeHUD Ctm_MTH_HUD = GetHUD();
-                    while (Flt_Timeout > 0f && (Ctm_MTH_HUD == null || !Ctm_MTH_HUD.gameObject.activeInHierarchy))
-                    {
-                        Flt_Timeout -= Time.deltaTime;
-                        yield return null;
-                        Ctm_MTH_HUD = GetHUD();
-                    }
-                    if (Ctm_MTH_HUD == null) yield break;
-                // Mostrar //
-                    yield return new WaitForSeconds(2f);
             }
             public Hashtable AddToPlayerList(BasePlayer Ctm_BP_Client)
             {

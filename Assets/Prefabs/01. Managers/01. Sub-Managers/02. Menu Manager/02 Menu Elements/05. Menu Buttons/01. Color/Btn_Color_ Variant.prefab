@@ -18,11 +18,31 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2866346923314826490, guid: e3e0c98bafbbfac448225019e7c6dda9, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
-      value: 1
+      value: 6
       objectReference: {fileID: 0}
+    - target: {fileID: 2866346923314826490, guid: e3e0c98bafbbfac448225019e7c6dda9, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 3022695370212617336}
     - target: {fileID: 2866346923314826490, guid: e3e0c98bafbbfac448225019e7c6dda9, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
       value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2866346923314826490, guid: e3e0c98bafbbfac448225019e7c6dda9, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: SwitchStatus
+      objectReference: {fileID: 0}
+    - target: {fileID: 2866346923314826490, guid: e3e0c98bafbbfac448225019e7c6dda9, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: MenuButtonColor, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 2866346923314826490, guid: e3e0c98bafbbfac448225019e7c6dda9, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_BoolArgument
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2866346923314826490, guid: e3e0c98bafbbfac448225019e7c6dda9, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
       objectReference: {fileID: 0}
     - target: {fileID: 3309671836604965405, guid: e3e0c98bafbbfac448225019e7c6dda9, type: 3}
       propertyPath: m_text
@@ -114,7 +134,7 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 585623003406515474, guid: e3e0c98bafbbfac448225019e7c6dda9, type: 3}
-      insertIndex: -1
+      insertIndex: 1
       addedObject: {fileID: 3022695370212617336}
   m_SourcePrefab: {fileID: 100100000, guid: e3e0c98bafbbfac448225019e7c6dda9, type: 3}
 --- !u!1 &476579393788698586 stripped
@@ -134,3 +154,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 24d8401f79a069f4d825737b2b39315c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
+  Type: 0
+  _backgroundColor: []
+  _isActive: 0
+  _index: 0
